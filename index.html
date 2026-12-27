@@ -3,15 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4B5BFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151724" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>减脂二阶段 · 工作台</title>
 <script>
-(function(){var VER='20261211b';
-try{var s=sessionStorage.getItem('_wb_ver');if(s&&s!==VER){sessionStorage.removeItem('_wb_ver');location.reload(true);return;}sessionStorage.setItem('_wb_ver',VER);}catch(e){}})();
+(function(){var VER='20261227a';try{var s=sessionStorage.getItem('_wb2_ver');if(s&&s!==VER){sessionStorage.removeItem('_wb2_ver');location.reload(true);return;}sessionStorage.setItem('_wb2_ver',VER);}catch(e){}})();
+(function(){try{var t=localStorage.getItem('wb2_theme')||'auto';var d=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);var h=document.documentElement;if(d)h.className+=' dark';h.style.colorScheme=d?'dark':'light';}catch(e){}})();
 </script>
 <style>
+
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:16px;-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,'SF Pro Text','PingFang SC','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -108,52 +112,203 @@ details.entry>summary .hint{font-size:11px;font-weight:400;color:var(--text-3);m
 .act-tip{font-size:11px;color:var(--text-3);line-height:1.6;margin-top:3px}
 .plan-foot{font-size:11px;color:var(--text-3);line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px dashed var(--bdr)}
 .warn-box{background:rgba(255,59,48,0.07);border-left:3px solid var(--red);border-radius:8px;padding:10px 12px;font-size:11.5px;color:var(--text-2);line-height:1.75;margin-top:12px}
+
+/* ===== 二阶段新增 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 14px;border-radius:10px;border:1px solid var(--bdr2);background:var(--card);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{padding:6px 10px;font-size:11.5px}
+.btn.on{background:var(--green);border-color:var(--green);color:#fff}
+.btn:active{opacity:.7}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.inp{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--bdr2);background:var(--card);font-size:13px;color:var(--text);outline:none;font-family:inherit;box-sizing:border-box}
+.inp:focus{border-color:var(--blue)}
+textarea.inp{height:60px;resize:vertical}
+.lbl{font-size:11px;color:var(--text-3);margin-bottom:4px;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pbar{height:9px;background:var(--inset);border-radius:6px;overflow:hidden;margin:10px 0}
+.pbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:6px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text-2);margin:6px 0}
+.kv b{font-size:15px;color:var(--text);font-weight:700}
+.big{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.5px}
+.sub{font-size:11px;color:var(--text-3)}
+.seg{display:flex;background:var(--inset);border-radius:10px;padding:3px;gap:2px;margin-bottom:14px}
+.seg>div{flex:1;text-align:center;padding:8px 4px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer}
+.seg>div.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;font-size:10.5px;color:var(--text-3);font-weight:600;padding:7px 6px;border-bottom:1px solid var(--bdr)}
+.tbl td{padding:9px 6px;border-bottom:1px solid var(--bdr);vertical-align:top;color:var(--text-2);line-height:1.5}
+.tbl td.nm{color:var(--text);font-weight:600}
+.chip{display:inline-block;font-size:10.5px;padding:4px 10px;border-radius:10px;background:var(--inset);color:var(--text-2);font-weight:600}
+.chip.todo{background:rgba(255,149,0,.14);color:#C77700}
+.chip.done{background:rgba(52,199,89,.15);color:#248A3D}
+.mile{border-left:3px solid var(--yellow);background:var(--inset);border-radius:9px;padding:11px 13px;margin-bottom:9px}
+.note{font-size:11px;color:var(--text-3);line-height:1.7}
+.hr{height:1px;background:var(--bdr);margin:14px 0}
+.fold{cursor:pointer;font-size:12px;color:var(--blue);font-weight:600;padding:6px 0}
+.fbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}
+.fbar>i{display:block;height:100%}
+.mono{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:9px;background:rgba(0,122,255,.12);color:var(--blue)}
+.hero{background:linear-gradient(135deg,rgba(0,122,255,.09),rgba(52,199,89,.09));border:1px solid rgba(0,122,255,.18)}
+.mini{font-size:11.5px;color:var(--text-2);line-height:1.75}
+.tinyline{font-size:10.5px;color:var(--text-3);line-height:1.6}
+.main-tab{padding:7px 9px;font-size:12px}
+.trainTbl{table-layout:fixed}
+.trainTbl th:first-child,.trainTbl td.nm{width:46%;padding-right:10px}
+.trainTbl th:nth-child(2){width:30%}
+.trainTbl th:nth-child(3){width:24%}
+.tbl td{word-break:break-word}
+
+/* ===== 活力配色 v2 ===== */
+:root{--bg:#F5F6FB;--card:#fff;--inset:#EDEFF7;--text:#1B1D2E;--text-2:#626684;--text-3:#9A9CB5;--blue:#4B5BFF;--green:#12C98C;--orange:#FF7A29;--red:#FF4D6D;--purple:#9B5CFF;--pink:#FF5C8A;--cyan:#00B8D9;--bdr:rgba(75,91,255,.10);--bdr2:rgba(75,91,255,.20);--wkPrev:#B9B9C4}
+body{background:radial-gradient(900px 400px at 8% -10%,rgba(123,92,255,.22),transparent 70%),radial-gradient(760px 340px at 98% -2%,rgba(255,92,138,.16),transparent 70%),#F5F6FB!important}
+.header{background:linear-gradient(112deg,#4B5BFF 0%,#7B5CFF 52%,#FF5C8A 100%);border-bottom:none;box-shadow:0 4px 18px rgba(75,91,255,.24)}
+.header .header-title{color:#fff!important;font-weight:700}
+.header .header-sub,.header .header-date{color:rgba(255,255,255,.88)!important}
+.header .avatar{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);box-shadow:none}
+.main-tabs{background:rgba(246,247,252,.94);border-bottom:none}
+.main-tab{font-weight:600}
+.main-tab.active{background:linear-gradient(135deg,#4B5BFF,#7B5CFF);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(75,91,255,.32)}
+.sub-tab.active{color:var(--blue);border-color:rgba(75,91,255,.25);background:#fff;box-shadow:0 2px 8px rgba(75,91,255,.10)}
+.card{border-color:rgba(75,91,255,.10);box-shadow:0 5px 18px rgba(40,48,100,.055)}
+.card-title::before{content:'';display:inline-block;width:4px;height:15px;flex-shrink:0;border-radius:3px;background:linear-gradient(180deg,var(--blue),var(--pink));margin-right:3px}
+.hero{background:linear-gradient(135deg,#4B5BFF 0%,#7B5CFF 56%,#B45CFF 100%)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff;box-shadow:0 10px 28px rgba(75,91,255,.28)}
+.hero .sub{color:rgba(255,255,255,.82)!important}
+.hero>.kv,.hero>.kv span{color:rgba(255,255,255,.9)}
+.gap-good{color:var(--green)}
+.gap-bad{color:var(--orange)}
+.hero .gap-good{color:#8CFFCF!important}
+.hero .gap-bad{color:#FFCF9A!important}
+.hero>.kv b{color:#fff}
+.hero>.pbar{background:rgba(255,255,255,.24)}
+.hero>.pbar>i{background:linear-gradient(90deg,#FFE259,#FFA62B,#FF5C8A)}
+.hero>.hr{background:rgba(255,255,255,.24)}
+.hero>.btnrow>.btn.pri{background:#fff;color:#4B5BFF;border-color:#fff;box-shadow:0 3px 10px rgba(20,20,60,.14)}
+.hero>.btnrow>.btn:not(.pri){background:rgba(255,255,255,.20);color:#fff;border-color:rgba(255,255,255,.48)}
+.hero .lbl{color:rgba(255,255,255,.9)!important}
+.hero #startForm .lbl,.hero #mileForm .lbl{color:var(--text-3)!important}
+.hero #startForm .note,.hero #mileForm .note{color:var(--text-3)}
+.hero #startForm .btn.pri,.hero #mileForm .btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hero input.inp,.hero select.inp{background:#fff!important;color:#1B1D2E!important;border-color:rgba(75,91,255,.28)!important}
+.pbar>i{background:linear-gradient(90deg,#00B8D9,#4B5BFF,#FF5C8A)}
+.btn.pri{background:linear-gradient(135deg,#4B5BFF,#7B5CFF);border-color:transparent;box-shadow:0 4px 12px rgba(75,91,255,.26)}
+.btn.on{background:var(--green);border-color:var(--green)}
+.chip.todo{background:rgba(255,122,41,.16);color:#C25A10}
+.chip.done{background:rgba(18,201,140,.17);color:#078C60}
+.pill{background:linear-gradient(135deg,rgba(75,91,255,.15),rgba(155,92,255,.15));color:#5B4BFF}
+.mile{border-left-color:var(--purple);background:linear-gradient(100deg,rgba(155,92,255,.07),rgba(255,92,138,.05))}
+.seg>div.on{color:var(--blue);box-shadow:0 2px 8px rgba(75,91,255,.12)}
+.achv{background:linear-gradient(120deg,#FFF1E4,#FFE7F0 58%,#EFE9FF);border-color:rgba(255,122,41,.22)}
+.achv .big{color:var(--orange)}
+.weekHero{background:linear-gradient(135deg,rgba(75,91,255,.10),rgba(255,92,138,.12));border-color:rgba(75,91,255,.22)}
+.weekHero .big{color:var(--blue)}
+.wcmp{margin-top:10px}
+.wrow{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:10.5px;color:var(--text-3)}
+.wrow>span{width:28px;flex-shrink:0}
+.wrow>i{display:block;height:9px;border-radius:5px;min-width:2px;transition:width .3s}
+.wkline{padding:9px 0;border-bottom:1px solid var(--bdr)}
+.wkline:last-child{border-bottom:none}
+.wkline.empty{padding:6px 0;opacity:.8}
+.wbar{height:7px;background:var(--inset);border-radius:5px;overflow:hidden;margin:6px 0 4px}
+.wbar>i{display:block;height:100%;border-radius:5px}
+
+/* ===== 主题切换按钮 ===== */
+.header-right{display:flex;align-items:center;gap:9px}
+.themeBtn{width:27px;height:27px;flex-shrink:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:rgba(255,255,255,.18);color:#fff;font-size:11px;font-weight:700;font-family:inherit;line-height:1;cursor:pointer;padding:0}
+.themeBtn:active{opacity:.65}
+
+/* ===== 深色主题：跟随系统 / 手动锁定 ===== */
+html.dark{color-scheme:dark}
+html.dark{
+  --bg:#151724;--card:#1E2032;--inset:#2A2D42;--text:#ECEEF7;--text-2:#A8ACC4;--text-3:#8388A4;
+  --blue:#7C8CFF;--green:#3BDC9F;--orange:#FF9A5C;--red:#FF6B83;--purple:#B98CFF;--pink:#FF7FA8;--cyan:#3BD5E8;
+  --bdr:rgba(255,255,255,.09);--bdr2:rgba(255,255,255,.17);--wkPrev:#5A5F7A
+}
+html.dark body{background:radial-gradient(900px 400px at 8% -10%,rgba(88,70,170,.20),transparent 70%),radial-gradient(760px 340px at 98% -2%,rgba(170,58,105,.12),transparent 70%),#151724!important}
+html.dark .header{background:linear-gradient(112deg,#242944 0%,#31294C 54%,#42293F 100%);box-shadow:0 4px 18px rgba(0,0,0,.32)}
+html.dark .main-tabs{background:rgba(21,23,36,.93)}
+html.dark .main-tab.active{background:linear-gradient(135deg,#3A4278,#503C7C);box-shadow:0 3px 10px rgba(0,0,0,.32)}
+html.dark .sub-tab.active{background:#2A2E48;color:#B0B8FF;border-color:rgba(124,140,255,.32);box-shadow:none}
+html.dark .card{border-color:rgba(255,255,255,.09);box-shadow:0 5px 18px rgba(0,0,0,.26)}
+html.dark .hero{background:linear-gradient(135deg,#2B3152 0%,#37315A 56%,#483058 100%)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 10px 28px rgba(0,0,0,.30)}
+html.dark .hero>.pbar>i{background:linear-gradient(90deg,#4BE0C0,#8B96FF,#FF8FB4)}
+html.dark .hero>.btnrow>.btn.pri{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.38);box-shadow:none}
+html.dark .hero .gap-good{color:#7BEEC0!important}
+html.dark .hero .gap-bad{color:#FFC48A!important}
+html.dark .hero #startForm,html.dark .hero #mileForm{background:#252840!important;color:#ECEEF7}
+html.dark .hero #startForm .lbl,html.dark .hero #mileForm .lbl,html.dark .hero #startForm .note,html.dark .hero #mileForm .note{color:var(--text-2)!important}
+html.dark .hero #startForm .btn.pri,html.dark .hero #mileForm .btn.pri{background:linear-gradient(135deg,#5A67E8,#7B5CE0);color:#fff;border-color:transparent}
+html.dark .hero input.inp,html.dark .hero select.inp{background:#1A1C2C!important;color:#ECEEF7!important;border-color:rgba(255,255,255,.17)!important}
+html.dark .pbar>i{background:linear-gradient(90deg,#3BD5E8,#8B96FF,#FF8FB4)}
+html.dark .btn.pri{background:linear-gradient(135deg,#5A67E8,#7B5CE0);box-shadow:0 4px 12px rgba(0,0,0,.28)}
+html.dark .btn{background:var(--card);border-color:var(--bdr2)}
+html.dark .btn.pri,html.dark .btn.on{border-color:transparent}
+html.dark .chip.todo{background:rgba(255,154,92,.18);color:#FFB27A}
+html.dark .chip.done{background:rgba(59,220,159,.18);color:#6BE8B8}
+html.dark .pill{background:linear-gradient(135deg,rgba(124,140,255,.22),rgba(185,140,255,.22));color:#BCC3FF}
+html.dark .mile{background:linear-gradient(100deg,rgba(185,140,255,.10),rgba(255,127,168,.07));border-left-color:var(--purple)}
+html.dark .seg>div.on{background:#2E3352;color:#B0B8FF;box-shadow:none}
+html.dark .achv{background:linear-gradient(120deg,#382C29,#3B2837 58%,#2E2A45);border-color:rgba(255,154,92,.22)}
+html.dark .weekHero{background:linear-gradient(135deg,rgba(124,140,255,.15),rgba(255,127,168,.10));border-color:rgba(124,140,255,.26)}
+html.dark .wkline.empty{opacity:.6}
+html.dark .wbar{background:#2A2D42}
+html.dark .card svg path[stroke]{filter:brightness(1.35) saturate(1.1)}
+html.dark .themeBtn{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5)}
+
+html.dark .weekHero .big{color:#A6B0FF}
+html.dark .jige-chip.sanqi{color:#FFD84D;background:rgba(255,204,0,.16);border-color:rgba(255,204,0,.35)}
+html.dark .jige-chip.dun{background:rgba(124,140,255,.16);border-color:rgba(124,140,255,.35)}
+html.dark .jige-chip.yunu{background:rgba(185,140,255,.16);border-color:rgba(185,140,255,.35)}
+html.dark .jige-chip.normal{background:rgba(59,220,159,.16);border-color:rgba(59,220,159,.32)}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
     <div class="header-left">
-      <div class="avatar">工</div>
-      <div>
-        <div class="header-title">个人工作台</div>
-        <div class="header-sub">训练 · 排盘 · 愿望清单</div>
-      </div>
+      <div class="avatar">Ⅱ</div>
+      <div><div class="header-title">减脂二阶段</div><div class="header-sub" id="headerSub">69kg · 19% · 79cm</div></div>
     </div>
-    <div class="header-date" id="headerDate"></div>
+    <div class="header-right"><div class="header-date" id="headerDate"></div><button class="themeBtn" id="themeBtn" onclick="cycleTheme()" title="切换主题"></button></div>
   </div>
 
   <div class="main-tabs">
-    <div class="main-tab active" data-main="train" onclick="switchMain('train')">训练</div>
-    <div class="main-tab" data-main="paipan" onclick="switchMain('paipan')">奇门排盘</div>
-    <div class="main-tab" data-main="wishlist" onclick="switchMain('wishlist')">愿望清单</div>
-    <div class="main-tab" data-main="supp" onclick="switchMain('supp')">补剂</div>
+    <div class="main-tab active" data-main="today" onclick="switchMain('today')">今日</div>
+    <div class="main-tab" data-main="train" onclick="switchMain('train')">训练</div>
+    <div class="main-tab" data-main="diet" onclick="switchMain('diet')">饮食</div>
+    <div class="main-tab" data-main="body" onclick="switchMain('body')">体测</div>
+    <div class="main-tab" data-main="analysis" onclick="switchMain('analysis')">分析</div>
+    <div class="main-tab" data-main="paipan" onclick="switchMain('paipan')">排盘</div>
+    <div class="main-tab" data-main="life" onclick="switchMain('life')">生活</div>
   </div>
 
-  <!-- ===== 训练 ===== -->
-  <div class="main-panel active" id="panel-train">
-    <div id="goalCard"></div>
-    <div id="entryArea"></div>
-    <div id="planArea"></div>
-    <div class="card">
-      <div class="card-title">🎯 随手组 · 武器库</div>
-      <div style="font-size:12px;color:var(--text-2);line-height:2">
-        <b style="color:var(--text)">单杠系（路过就做）</b>：悬垂举膝 ×8-10（腹肌王牌） · 悬垂 20 秒 · 肩胛引体 ×5 · 能拉多高拉多高 ×3 · 跳上去慢放 ×1<br>
-        <b style="color:var(--text)">地板系（不铺垫子）</b>：俯卧撑 ×6-8 · 派克俯卧撑 ×6-8（肩） · 沙发臂屈伸 ×10-15<br>
-        <b style="color:var(--text)">站着就能做</b>：真空腹 20 秒（收腰） · 站姿提膝 ×20 · 自重深蹲/箭步蹲 ×15
-      </div>
-      <div style="margin-top:8px;padding:8px 12px;background:rgba(255,149,0,.1);border-radius:10px;font-size:11.5px;color:var(--orange);line-height:1.6">不力竭，做到一半就停。计数的只有正式组，随手组做不做都不欠。</div>
-    </div>
-    <div class="card">
-      <div class="card-title">🚴 有氧 · 想动就动</div>
-      <div style="font-size:12px;color:var(--text-2);line-height:1.8">
-        飞轮车 <b>20-40 分钟</b>，心率 120-140，阻力低到踩完腿不酸。<br>
-        不做也完全没关系——它不在训练计划里，也不影响任何数字。哪天回家还有余力，就踩一会儿。
-      </div>
-    </div>
+  <div class="main-panel active" id="panel-today">
+    <div id="stageCard"></div>
+    <div id="todayPlan"></div>
+    <div id="todayTodo"></div>
+    <div id="backupCard"></div>
+    <div id="kglCard"></div>
+    <div id="mileCard"></div>
   </div>
 
-  <!-- ===== 排盘 ===== -->
+  <div class="main-panel" id="panel-train">
+    <div id="trainArea"></div>
+  </div>
+
+  <div class="main-panel" id="panel-diet">
+    <div id="dietArea"></div>
+  </div>
+
+  <div class="main-panel" id="panel-body">
+    <div id="bodyArea"></div>
+  </div>
+
+  <div class="main-panel" id="panel-analysis">
+    <div id="analysisArea"></div>
+  </div>
+
   <div class="main-panel" id="panel-paipan">
     <div class="sub-tabs">
       <div class="sub-tab active" data-sub="pz-recommend" onclick="switchSub('pz-recommend')">推荐</div>
@@ -165,17 +320,13 @@ details.entry>summary .hint{font-size:11px;font-weight:400;color:var(--text-3);m
     <div class="sub-panel" id="sub-pz-info"></div>
   </div>
 
-  <!-- ===== 愿望清单 ===== -->
-  <div class="main-panel" id="panel-wishlist">
+  <div class="main-panel" id="panel-life">
     <div id="wishArea"></div>
-  </div>
-
-  <!-- ===== 补剂 ===== -->
-  <div class="main-panel" id="panel-supp">
     <div id="suppArea"></div>
   </div>
 </div>
 
+<input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="doImport(event)">
 <script>
 // ========== 奇门遁甲动态排盘引擎 ==========
 // 账号创建时间
@@ -373,7 +524,8 @@ function generateWeekSchedule(){
         entry.wxScore=wxScore(gongWx,ganWx);
         entry.gongWx=gongWx;
         entry.ganWx=ganWx;
-        if(r.isFiltered){filtered[a.name].push({...entry,reason:r.filterReason[0]});}
+        const kongWarn=pzKongWarn(dateStr,hz,a,r);
+        if(r.isFiltered||kongWarn){filtered[a.name].push({...entry,reason:kongWarn?'值符/用神落旬空 · 预计空车':r.filterReason[0]});}
         else{let sqm=false;if(a.isSanqi)r.tags.forEach(t=>{if(t.includes('三奇得使')&&t.includes(a.rg))sqm=true;});entry.sanqiMatch=sqm;
           entry.flipScore=flipScoreFromPan(r,a);
           recommend[a.name].push(entry);}
@@ -401,37 +553,75 @@ function isFutureEntry(entry){
   return (now.getHours()+now.getMinutes()/60)<he;
 }
 // 给定时辰，提前算出该账号该翻什么（纯函数，不依赖"当前时间"）
+// ===== 术数推演：空车门槛（奇门旬空）=====
+// 值符为众神之首、用神为求测主体，任一落旬空则事体落空 → 预计空车
+function pzKongWarn(ds,hz,a,r){
+  const {jq,yuan}=getJieqiYuan(ds),ju=getJu(jq,yuan);
+  const dp=flyGong(ju,r.isYang),hg=getHourGZ(a.rg,hz),xun=getXun(hg.gan,hz);
+  const {zhifuGong}=getTianpan(dp,hg.gan,hz,r.isYang);
+  const kw=getKongWang(hg.gan,hz),kg=kw.map(z=>{const g=ZHI_GONG[z];return g===5?2:g;});
+  const ys=a.rg==='甲'?DUN[xun]:a.rg;
+  let ysG=0;for(let g=1;g<=9;g++)if(r.tpanMap[g]===ys)ysG=g;
+  return kg.includes(zhifuGong)||kg.includes(ysG);
+}
+// ===== 梅花易数：年月日时起卦，一时辰八刻（每刻15分），取首个吉刻 =====
+function meihuaKe(ds,hz){
+  const ZN={'子':1,'丑':2,'寅':3,'卯':4,'辰':5,'巳':6,'午':7,'未':8,'申':9,'酉':10,'戌':11,'亥':12};
+  const BW={1:'金',2:'金',3:'火',4:'木',5:'木',6:'水',7:'土',8:'土'}; // 先天八卦数→五行
+  const SN={'木':'火','火':'土','土':'金','金':'水','水':'木'};
+  const [Y,M,D]=ds.split('-').map(Number);
+  const yn=ZN[['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'][((Y-4)%12+12)%12]];
+  const hn=ZN[hz]||1, sum=yn+M+D;
+  let firstJi=-1,ke0='平',jiCount=0;
+  for(let ke=0;ke<8;ke++){
+    const all=sum+hn+ke;
+    const up=((sum-1)%8+8)%8+1,low=((all-1)%8+8)%8+1,yao=((all-1)%6+6)%6+1;
+    const body=yao<=3?low:up,use=yao<=3?up:low;
+    const bwx=BW[body],uwx=BW[use];
+    let rel='平';
+    if(uwx===bwx)rel='比和';
+    else if(SN[uwx]===bwx)rel='用生体';
+    else if(SN[bwx]===uwx)rel='体生用';
+    else if(WX_KE[uwx]===bwx)rel='用克体';
+    else if(WX_KE[bwx]===uwx)rel='体克用';
+    const ji=(rel==='用生体'||rel==='比和'||rel==='体克用');
+    if(ke===0)ke0=rel;
+    if(ji){jiCount++;if(firstJi<0)firstJi=ke;}
+  }
+  return {firstJi:firstJi<0?0:firstJi,ke0:ke0,jiCount:jiCount};
+}
+function keWindowText(ds,hz){
+  const k=meihuaKe(ds,hz),hc=hourClock(ds,hz);
+  const ke=Math.min(k.firstJi,1); // 时初旺气在前两刻（起点后30分钟内），不取后刻
+  const t0=new Date(hc.startMs+ke*15*60000),t1=new Date(hc.startMs+(ke+1)*15*60000);
+  const p=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');
+  return p(t0)+'–'+p(t1)+' 打完';
+}
 function flipFor(ds,hz,a){
   const PN=['左一','左二','中','右二','右一'];
-  const SR=SHEN_SCORE;
+  const HETU_WX={1:'水',2:'火',3:'木',4:'金',5:'土',6:'水',7:'火',8:'木',9:'金'}; // 河图数配五行
+  const WX2POS={'木':0,'火':1,'土':2,'金':3,'水':4}; // 五张牌按相生序
   const r=paiPanForAccount(ds,hz,a.rg);
-  const ganWx=GAN_WX[a.rg]||'土';
-  const sg=r.shiganGong,gongWx=GONG_WX[sg]||'土';
-  if(r.isFiltered){
+  const sg=r.shiganGong;
+  const emptyCar=pzKongWarn(ds,hz,a,r);
+  if(r.isFiltered||emptyCar){
     const fr=(r.filterReason||[]).join('+');
-    return {filtered:true,filterReason:fr,pos:'暂缓',posIdx:undefined,score:null,
+    const reason=emptyCar?'值符/用神落旬空，预计空车':('该时辰'+fr+'，不宜翻牌，建议等下一个吉时');
+    return {filtered:true,filterReason:fr||'旬空',emptyCar:emptyCar,pos:'暂缓',posIdx:undefined,score:null,
       gong:GONG_NM[sg]||'?',men:r.menAtGong+'门',shen:r.shenAtGong,
-      tag:r.tags.join('+')||'无吉格',reason:'该时辰'+fr+'，不宜翻牌，建议等下一个吉时'};
+      tag:r.tags.join('+')||'无吉格',reason:reason,windowText:''};
   }
-  let bestShen=null,bestScore=-99,bestGong=null;
-  for(const[gongNum,shenName] of Object.entries(r.shenMap)){
-    const gn=parseInt(gongNum);if(gn===5)continue;
-    const gTags=(r.tagMap&&r.tagMap[gn])||[];
-    const sc=(SR[shenName]||0)+wxScore(GONG_WX[gn]||'土',ganWx)+gTags.length*3;
-    if(sc>bestScore){bestScore=sc;bestShen=shenName;bestGong=gn;}
-  }
-  const bestGongNm=GONG_NM[bestGong]||'?';
-  const bestMen=(r.menMap&&r.menMap[bestGong]?r.menMap[bestGong]:'?')+'门';
-  const bestTags=(r.tagMap&&r.tagMap[bestGong])||[];
-  const pi=GONG_POS[bestGong]!==undefined?GONG_POS[bestGong]:2;
-  const sqMatch=a.isSanqi&&bestTags.some(t=>t.includes('三奇得使')&&t.includes(a.rg));
-  const wxDesc=bestScore>=9?'大吉':bestScore>=6?'吉':bestScore>=3?'小吉':bestScore>=0?'平':'慎';
-  return {filtered:false,filterReason:'',pos:PN[pi],posIdx:pi,score:bestScore,
-    gong:bestGongNm,men:bestMen,shen:bestShen,
-    tag:bestTags.length?bestTags.join('+'):'★吉位',sq:sqMatch,
-    reason:bestShen+'加临'+bestGongNm+'（'+wxDesc+'，综合分'+bestScore+'），该宫'+bestMen
-      +(bestTags.length?'，'+bestTags.join('、'):'')+(sqMatch?'，三奇得使⚡':'')
-      +'，日干'+a.rg+'('+ganWx+')与宫'+GONG_WX[bestGong]+'('+gongWxLabel(ganWx,GONG_WX[bestGong])+')'};
+  // 休门（三吉门·主财货休养）落宫 → 河图数配五行 → 五张牌相生序取位
+  let restG=0;for(const[g,m]of Object.entries(r.menMap))if(m==='休')restG=parseInt(g);
+  const restWx=HETU_WX[restG]||'土';
+  const pi=WX2POS[restWx],pos=PN[pi];
+  const ke=meihuaKe(ds,hz);
+  return {filtered:false,filterReason:'',emptyCar:false,pos:pos,posIdx:pi,
+    score:flipScoreFromPan(r,a), // 综分保留作参考，不再是主尺
+    gong:GONG_NM[restG]||'?',men:'休门',shen:r.shenMap[restG]||'?',
+    tag:r.tags.join('+')||'★吉位',sq:false,windowText:keWindowText(ds,hz),
+    reason:'休门加临'+(GONG_NM[restG]||'?')+'，河图数配'+restWx+'，五张牌按木火土金水相生序取'+pos
+      +'；梅花刻首吉在第'+(ke.firstJi+1)+'刻（'+ke.ke0+'）'};
 }
 function generateFlipAdvice(schedule){
   const advice={};
@@ -446,7 +636,7 @@ function generateFlipAdvice(schedule){
     const f=flipFor(todayStr,curHz,a);
     advice[a.name]={pos:f.pos,posIdx:f.posIdx,isPast:false,bestTime:'当前 '+curLabel,
       gong:f.gong,men:f.men,tag:f.tag,shen:f.shen,reason:f.reason,
-      score:f.score,filtered:f.filtered,filterReason:f.filterReason};
+      score:f.score,filtered:f.filtered,filterReason:f.filterReason,windowText:f.windowText};
   });
   return advice;
 }
@@ -529,12 +719,25 @@ function flipScoreFromPan(r,a){
   }
   return best;
 }
-// 主尺：翻牌综分降序；同分才看吉格数 > 生克 > 三奇
+// 主尺：梅花首吉刻越早越优先 → 吉格数 → 日干生克 → 三奇 → 综分(仅参考)
 function sortByScore(a,b){
+  const ka=Math.min(meihuaKe(a.dateStr,a.hz).firstJi,1),kb=Math.min(meihuaKe(b.dateStr,b.hz).firstJi,1);
+  if(ka!==kb)return ka-kb;
+  const ja=jigeCount(a.tag),jb=jigeCount(b.tag);
+  if(jb!==ja)return jb-ja;
+  const wa=a.wxScore||0,wb=b.wxScore||0;
+  if(wb!==wa)return wb-wa;
+  if(a.sanqiMatch&&!b.sanqiMatch)return -1;
+  if(!a.sanqiMatch&&b.sanqiMatch)return 1;
   const sa=(a.flipScore===null||a.flipScore===undefined)?-99:a.flipScore;
   const sb=(b.flipScore===null||b.flipScore===undefined)?-99:b.flipScore;
   if(sb!==sa)return sb-sa;
-  return sortByJige(a,b);
+  // 末级偏好：白天/傍晚 > 凌晨，周末 > 工作日（不参与术数判定，仅同分时择便）
+  const pref=e=>{const h=new Date(e.startMs).getHours(),wd=new Date(e.dateStr+'T00:00:00').getDay();
+    return (h>=7&&h<23?2:0)+((wd===0||wd===6)?1:0);};
+  const pa=pref(a),pb=pref(b);
+  if(pa!==pb)return pb-pa;
+  return 0;
 }
 // 次级口径：吉格数量 > 日干生克分 > 三奇得使
 function sortByJige(a,b){
@@ -562,7 +765,7 @@ function renderPZRecommend() {
 
   let html = `<div class="card">
     <div class="card-title">🔮 第${weekNum}周（${firstDay.dt}-${lastDay.dt}）试炼排盘</div>
-    <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">奇门遁甲·动态排盘引擎 | 已过滤凶格（门迫+空亡+击刑）</div>
+    <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">奇门遁甲·动态排盘引擎 | 已过滤凶格（门迫+空亡+击刑）与旬空空车</div>
     <div class="day-summary">`;
 
   // 按节气+局数分组显示
@@ -603,7 +806,7 @@ function renderPZRecommend() {
   }else{
     html += `<div style="font-size:12px;color:var(--red);margin-bottom:10px">本周剩余时段无可翻时段</div>`;
   }
-  html += `<div style="font-size:12px;color:var(--text-2);margin:10px 0 6px">★ 本周各号首选 · 按翻牌综分（提前看）</div>`;
+  html += `<div style="font-size:12px;color:var(--text-2);margin:10px 0 6px">★ 本周各号首选（提前看）</div>`;
   sch.accounts.forEach(a=>{
     const b=bestMap[a.name];
     if(!b){html += pzRow(a,'本周无可用','var(--text-3)');return;}
@@ -612,6 +815,7 @@ function renderPZRecommend() {
       ${pzRow(a,f.pos+' · 综'+f.score+'分','var(--yellow)',jigeCount(b.tag)+'重')}
       <div style="font-size:11px;color:var(--text-3);margin-top:2px;line-height:1.5">${b.rangeText}</div>
       <div style="font-size:11px;color:var(--text-3);line-height:1.5">${b.tag||'★吉门'}</div>
+      <div style="font-size:11px;color:var(--blue);line-height:1.5">⏱ ${f.windowText}</div>
     </div>`;
   });
   html += `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:12px;color:var(--blue);padding:6px 0">展开完整时间轴（${upcoming.length} 个时段）</summary><div style="margin-top:8px">`;
@@ -631,7 +835,7 @@ function renderPZRecommend() {
   // 翻牌建议总览（基于当前时辰实时排盘）
   html += `<div class="card">
     <div class="card-title">🃏 翻牌建议（当前时辰）</div>
-    <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">根据当前时辰八神位置实时推荐 · 想提前看请往上翻「时辰预告」</div>`;
+    <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">根据当前时辰休门与梅花刻实时推荐 · 想提前看请往上翻「时辰预告」</div>`;
   sch.accounts.forEach(a => {
     const adv = flipAdvice[a.name];
     const sqTag = a.isSanqi ? '<span style="color:var(--yellow);font-size:11px;margin-left:6px">⚡三奇</span>' : '';
@@ -643,6 +847,7 @@ function renderPZRecommend() {
         <div style="font-size:18px;font-weight:700;color:var(--blue)">${adv.pos}</div>
       </div>
       <div style="font-size:12px;color:var(--text-2)">⏰ ${adv.bestTime} · ${adv.shen}加临${adv.gong}</div>
+      ${adv.windowText?`<div style="font-size:11px;color:var(--blue);margin-top:2px">⏱ ${adv.windowText}</div>`:''}
       <div style="font-size:11px;color:var(--text-3);margin-top:2px">${adv.reason}</div>
       <div class="jige-chips">${renderJigeChips(adv.tag)}</div>`;
     } else {
@@ -668,12 +873,12 @@ function renderPZRecommend() {
       const jc = jigeCount(best.tag);
       const isSqMatch = best.sanqiMatch;
       const borderColor = isSqMatch ? 'var(--yellow)' : (jc >= 2 ? 'var(--yellow)' : 'var(--green)');
-      const label = isPast ? '🕓 最近可用' : '🎯 综分首选';
+      const label = isPast ? '🕓 最近可用' : '🎯 首选';
       const buffBadge = jc >= 2 ? '<span class="jige-count">'+jc+'重buff</span>' : '';
       html += `<div style="background:var(--inset);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;border-left:4px solid ${borderColor}">
         <div style="font-size:11px;color:var(--text-3);margin-bottom:4px">${label}${isSqMatch?' ⚡三奇得使':''}${buffBadge}${isPast?' <span style="color:var(--red)">(已过期)</span>':''}</div>
         <div style="font-size:14px;font-weight:700;color:var(--text);line-height:1.5">${best.rangeText}</div>
-        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-top:6px">🃏 到点翻 ${flipFor(best.dateStr,best.hz,acc).pos} · 综合分 ${flipFor(best.dateStr,best.hz,acc).score}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-top:6px">🃏 到点翻 ${flipFor(best.dateStr,best.hz,acc).pos} · 综合分 ${flipFor(best.dateStr,best.hz,acc).score} <span style="font-size:11px;color:var(--blue)">· ⏱ ${flipFor(best.dateStr,best.hz,acc).windowText}</span></div>
         <div style="font-size:13px;color:var(--text-2);margin-top:4px">${best.gong} ${best.men} · ${best.shen} · 日干${acc.rg}(${best.ganWx||''})<span style="color:${(best.wxScore||0)>=2?'var(--green)':(best.wxScore||0)<0?'var(--red)':'var(--text-3)'}"> ${gongWxLabel(best.ganWx||'',best.gongWx||'')} ${best.wxScore>=0?'+':''}${best.wxScore||0}</span></div>
         <div class="jige-chips">${renderJigeChips(best.tag)}</div>
       </div>`;
@@ -681,7 +886,7 @@ function renderPZRecommend() {
     const displayRecs = sortedFuture.length > 0 ? sortedFuture : sortedAll;
     if (displayRecs.length > 0) {
       const showAll = displayRecs.length <= 8;
-      html += `<div style="font-size:12px;color:var(--text-2);margin-bottom:6px">${sortedFuture.length > 0 ? '未来可用' : '全部可用'} ${displayRecs.length} 个时段（按翻牌综分排序，同分看吉格）：</div>`;
+      html += `<div style="font-size:12px;color:var(--text-2);margin-bottom:6px">${sortedFuture.length > 0 ? '未来可用' : '全部可用'} ${displayRecs.length} 个时段（按梅花刻+吉格排序）：</div>`;
       displayRecs.forEach((r, idx) => {
         if(!showAll && idx >= 6){
           return;
@@ -733,7 +938,7 @@ function renderPZDetail() {
     const recs = (sch.recommend[acc.name] || []).slice().sort(sortByScore);
     html += `<div class="card">
       <div class="card-title">${acc.icon} ${acc.name} · 吉时表</div>
-      <div style="font-size:11px;color:var(--text-3);margin-bottom:10px">按翻牌综分降序排列，同分看吉格数</div>`;
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:10px">按梅花刻+吉格排列</div>`;
     recs.forEach(r => {
       const isA = r.pri === 'A';
       const sqIcon = r.sanqiMatch ? '⚡' : '';
@@ -745,7 +950,7 @@ function renderPZDetail() {
           <div style="font-size:13px;font-weight:600;color:${isA ? 'var(--yellow)' : 'var(--text)'};line-height:1.5">${sqIcon}${r.rangeText}</div>
           ${buffBadge}
         </div>
-        <div style="font-size:12px;color:var(--blue);font-weight:600;margin-bottom:4px">🃏 翻 ${flipFor(r.dateStr,r.hz,acc).pos} · 综${flipFor(r.dateStr,r.hz,acc).score}</div>
+        <div style="font-size:12px;color:var(--blue);font-weight:600;margin-bottom:4px">🃏 翻 ${flipFor(r.dateStr,r.hz,acc).pos} · 综${flipFor(r.dateStr,r.hz,acc).score} <span style="color:var(--blue);font-size:11px">· ⏱ ${flipFor(r.dateStr,r.hz,acc).windowText}</span></div>
         <div style="font-size:12px;color:var(--text-2);margin-bottom:4px">${r.gong} ${r.men} · ${r.shen}</div>
         <div class="jige-chips">${renderJigeChips(r.tag)}</div>
       </div>`;
@@ -812,11 +1017,14 @@ function renderPZInfo() {
       <div>• 英语课日(周一/三/四)亥时(21-23)已避开</div>
       <div>• 子时 = <b>前一日 23:00 → 当日 01:00</b>（23:00换日），所有卡片已标注真实起止钟点</div>
       <div>• 时辰预告按真实时间排序，好时段提前显示翻牌位置，到点前后一致</div>
-      <div>• <b>首选按翻牌综分排序</b>：综分 = 单格八神等级 + 该宫与日干生克 + 该宫吉格数×3，取九宫最高；同分才看吉格数</div>
-      <div>• 凶格过滤仍是前置门槛，被剔除的时段不参与排序</div>
+      <div>• <b>翻第几张</b>：奇门休门（三吉门·主财货）所落之宫 → 河图数配五行（1/6水、2/7火、3/8木、4/9金、5土）→ 五张牌按木火土金水相生序取位</div>
+      <div>• <b>有没有货</b>：值符宫或本命用神（天盘）落旬空 → 判「预计空车」，与凶格一同剔除</div>
+      <div>• <b>什么时间节点</b>：梅花易数按年月日时起卦，一时辰分八刻（每刻15分钟），取首个吉刻（用生体/比和/体克用）为出货窗口，卡片标「⏱ 起止 打完」</div>
+      <div>• <b>首选排序</b>：梅花首吉刻越早越优先 → 吉格数 → 日干生克 → 三奇得使 → 综分（综分只作参考，不再是主尺）</div>
+      <div>• 凶格过滤与旬空空车仍是前置门槛，被剔除的时段不参与排序</div>
       <div style="margin-top:8px;color:var(--text-3)">凶格过滤：门迫+空亡+击刑，满足任一即剔除</div>
       <div style="color:var(--text-3)">吉格标注：三奇得使/玉女守门/天遁/地遁/人遁/神遁/鬼遁/龙遁/虎遁/三诈(真诈/重诈/休诈)/三奇升殿</div>
-      <div style="margin-top:8px;color:var(--text-3)">翻牌建议：根据当前时辰八神位置实时推荐</div>
+      <div style="margin-top:8px;color:var(--text-3)">翻牌建议：根据当前时辰休门落宫与梅花刻实时推荐</div>
       <div style="color:var(--text-3)">三奇得使⚡：账号日干为乙丙丁且时辰排盘匹配</div>
       <div style="margin-top:8px;color:var(--text-3);font-style:italic">动态排盘引擎·基于当日干支节气自动计算 | 仅供游戏娱乐参考</div>
       <div style="margin-top:8px;color:var(--blue)">⚡ 每个账号基于建号日期独立排盘，日干不同则排盘结果完全不同</div>
@@ -842,385 +1050,689 @@ function renderPZInfo() {
   },60000);
 })();
 
-// ===================== 通用 =====================
-function localTodayStr(){
-  const d=new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
+
+/* ===================== 通用 ===================== */
 function $id(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function localTodayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function toast(msg){
   let el=$id('wbToast');
-  if(!el){
-    el=document.createElement('div');el.id='wbToast';
-    el.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.82);color:#fff;padding:11px 20px;border-radius:11px;font-size:13px;z-index:9999;pointer-events:none;transition:opacity 0.35s;text-align:center;max-width:80vw';
-    document.body.appendChild(el);
-  }
-  el.textContent=msg;el.style.opacity='1';
-  clearTimeout(el._t);el._t=setTimeout(function(){el.style.opacity='0';},1600);
+  if(!el){el=document.createElement('div');el.id='wbToast';el.style.cssText='position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:11px 20px;border-radius:11px;font-size:13px;z-index:9999;pointer-events:none;transition:opacity .35s;text-align:center;max-width:80vw';document.body.appendChild(el);}
+  el.textContent=msg;el.style.opacity='1';clearTimeout(el._t);el._t=setTimeout(function(){el.style.opacity='0';},1700);
 }
+function dayDiff(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);}
+function addDays(s,n){const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function md(s){return s?s.slice(5).replace('-','/'):'—';}
+function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function n2(v){return (v==null||v===''||isNaN(+v))?null:+(+v).toFixed(1);}
+function f1(v){if(v==null)return '—';const x=+v;return (Math.abs(x)<0.05?0:x).toFixed(1);}
+
+/* ===================== 常量 ===================== */
+const GOALS={weight:69,bf:19,waist:79,ffm:55.9};
+const RATE=0.4;                       // kg / 周
+const PHASE1={start:'2026-06-07',end:'2026-11-04',w0:87.8,w1:77.7,bf0:31.1,bf1:25.8,ffm0:60.5,ffm1:57.7,waist0:101.5,waist1:86.5};
+const KEY='wb2_state';
+const WARM='3 分钟：1 分钟小碎步升温 → 1 分钟关节活动 → 1 分钟第一个动作的轻量组';
+const COOL='3 分钟：猫牛式 8 次（护腰）→ 当日主肌群静态拉伸各 30 秒 → 呼吸放松';
+const PLAN=[
+ {key:'push',day:3,label:'推 · 周三',focus:'胸 · 肩 · 三头 · 二头',warm:'小碎步 1 分钟 → 肩绕环 + 手臂画圈 1 分钟 → 俯卧撑 5 个',
+  items:[
+   ['俯卧撑 · 主项','4 × 接近力竭','自重','2 秒慢下、快起，肘 45-60°，组间 90 秒'],
+   ['脚垫高俯卧撑','3 × 8-12','自重','脚垫 10-20cm（多功能凳），别塌腰'],
+   ['哑铃侧平举 · 中束','3 × 12-15','7.5kg/手','肘微屈固定，抬到肩平就停，不耸肩'],
+   ['俯身侧平举 · 后束','3 × 15','7.5kg/手','腰背挺直，肩胛往中间夹'],
+   ['仰卧臂屈伸 · 三头','3 × 10-12','7.5kg/手','躺多功能凳，大臂不动，下放 2 秒'],
+   ['哑铃弯举 · 二头','3 × 12-15','7.5kg/手','大臂夹紧，下放 2 秒'],
+   ['死虫式 · 护腰','3 × 8/侧','自重','腰全程贴地，别塌腰']]},
+ {key:'pull',day:6,label:'拉 · 周六',focus:'背 · 引体 · 后束 · 腹',warm:'小碎步 1 分钟 → 肩/肘绕环 1 分钟 → 轻重量划船 ×12',
+  items:[
+   ['部分幅度引体 + 离心 · 主项','3 × 5','自重','1/2 行程连拉 4 次，第 5 次 5 秒慢放到手臂伸直；组间 120 秒'],
+   ['单臂哑铃划船','4 × 12-15','12.5kg','肘往髋部拉，先沉肩再拉'],
+   ['墙天使','3 × 8-10','自重','背贴墙，手臂沿墙上下滑，腰不塌'],
+   ['锤式弯举','3 × 12-15','7.5kg/手','练肱肌和握力，配合引体'],
+   ['悬垂举膝','3 × 8-10','自重','骨盆后倾卷起来，不是甩腿'],
+   ['纯悬垂','2 × 20 秒','自重','收尾练握力，到 20 秒就放手']]},
+ {key:'leg',day:0,label:'腿 · 周日',focus:'臀 · 后链 · 护腰核心',warm:'小碎步 1 分钟 → 髋/踝画圈 1 分钟 → 徒手分腿蹲 5 次',
+  items:[
+   ['保加利亚分腿蹲 · 主项','4 × 10/侧','7.5-12.5kg/手','后脚搭凳、前脚多迈一步、躯干直立，组间 90 秒'],
+   ['单腿硬拉 · 扶墙版','3 × 10/侧','7.5-12.5kg','骨盆不歪，大腿后侧酸＝到位'],
+   ['单腿臀桥','3 × 10/侧','自重','顶髋时夹臀不顶腰，慢放 2 秒'],
+   ['自重深蹲 / 箭步蹲','3 × 15','自重','补容量，不追求维度'],
+   ['麦吉尔卷腹 · 护腰','3 × 8/侧','自重','腰贴地，不卷脖子']]}
+];
+const PROG=[
+ ['俯卧撑','4 组总次数连续两次上涨','脚垫高 +10cm'],
+ ['引体','3×5 全程可控','行程 1/2 → 3/4 → 全程'],
+ ['分腿蹲 / 单腿硬拉','连续两次做满上限','+2.5kg/手'],
+ ['侧平举 / 弯举 / 划船','12-15 做满上限','+2.5kg（12.5 封顶）'],
+ ['总体组数','跑满 4 周无不适','再考虑加，不主动加']
+];
+const SUPP_KEEP=[{n:'肌酸',d:'5g / 天',r:'唯一证据最强'},{n:'D3+K2',d:'1粒 / 天',r:'室内工作普遍不足'},{n:'甘氨酸镁',d:'4粒 / 天',r:'睡眠 · 抽筋'},{n:'蛋白粉',d:'每晚 2 勺',r:'补蛋白缺口，替代部分晚餐'}];
+const SUPP_MAYBE=[{n:'ADAM 多维',d:'2粒 / 天',r:'饮食杂就留着'},{n:'KSM-66',d:'1粒 / 天',r:'连吃 8 周才见效'},{n:'鱼油',d:'1种 / 天',r:'海力生EPA 和 Blackmores 二选一，EPA+DHA≥1g'}];
+const SUPP_DROP=[{n:'柠檬酸钙',r:'多维已含钙，高剂量有争议'},{n:'CoQ10',r:'没吃他汀，收益接近零'},{n:'精氨酸+瓜氨酸',r:'泵感类，证据弱'},{n:'UC-II',r:'关节没症状'},{n:'胶原蛋白肽',r:'证据最弱，最贵'}];
+const WISH_SEED=[
+ {icon:'👓',name:'林德伯格眼镜框（5选1）',status:'待购入',priority:'高',price:'2000-3000',note:'Strip Titanium 9859 眉线框首选；Blok Titanium 4256 方框备选。颜色 U9 哑光黑或深枪灰，中号 50mm。南京/上海试框记型号 → 香港买框+内地配镜片',timing:'2026 双11'},
+ {icon:'🔬',name:'蔡司新清锐 1.60 铂金膜',status:'待购入',priority:'高',price:'500-700',note:'5 年满意度已验证，膜层耐用。度数 325/350 无散光。智锐有大折扣则优先智锐',timing:'与镜框同步'},
+ {icon:'🌿',name:'Coral Aria 大地调扩香精油 200ml',status:'待购入',priority:'高',price:'~400',note:'阿联酋品牌，最接近大地原版的替代。需配扩香机，建议先试小样',timing:'观夏用完再买'}
+];
+
+/* ===================== 状态 ===================== */
+function defaultState(){
+  return {
+    stages:[{id:'s1',date:PHASE1.start,label:'阶段一 · 全程',snap:{weight:PHASE1.w0,bf:PHASE1.bf0,waist:PHASE1.waist0,ffm:PHASE1.ffm0},fixed:true}],
+    activeStage:'s1',
+    milestones:[{id:'m1',date:PHASE1.end,note:'阶段一收官',snap:{weight:PHASE1.w1,bf:PHASE1.bf1,waist:PHASE1.waist1,ffm:PHASE1.ffm1},fixed:true}],
+    body:[],meals:[],train:[],dims:[],kgl:'',wish:WISH_SEED.slice(),imported:false,lastBackup:''
+  };
+}
+function load(){
+  try{const a=JSON.parse(localStorage.getItem(KEY)||'null');if(a&&a.stages&&a.stages.length){a.wish=a.wish||WISH_SEED.slice();a.lastBackup=a.lastBackup||'';return a;}}catch(e){}
+  const d=defaultState();try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}return d;
+}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('存储空间不足');}}
+function bodySorted(){return S.body.slice().sort(function(a,b){return a.date.localeCompare(b.date);});}
+function activeStage(){return S.stages.find(function(x){return x.id===S.activeStage;})||S.stages[0];}
+function planByDay(dow){return PLAN.find(function(p){return p.day===dow;})||null;}
+
+/* 当前值：未填字段回退上一次；去脂可推算 */
+function curVals(pool){
+  const a=(pool||bodySorted()).slice().sort(function(x,y){return x.date.localeCompare(y.date);});
+  const out={weight:null,bf:null,waist:null,ffm:null,date:null};
+  for(let i=a.length-1;i>=0;i--){const r=a[i];['weight','bf','waist','ffm'].forEach(function(k){if(out[k]==null&&r[k]!=null&&r[k]!=='')out[k]=+r[k];});}
+  const last=a[a.length-1];if(last&&(last.weight!=null||last.bf!=null))out.date=last.date;
+  if(out.ffm==null&&out.weight!=null&&out.bf!=null)out.ffm=+(out.weight*(1-out.bf/100)).toFixed(1);
+  return out;
+}
+/* 近 7 次均值（走势 / 达成率口径） */
+function avg7(field,pool){
+  const a=(pool||bodySorted()).filter(function(r){return r[field]!=null&&r[field]!=='';}).slice(-7);
+  if(!a.length)return null;
+  return a.reduce(function(s,r){return s+ +r[field];},0)/a.length;
+}
+function viewFrom(){return activeStage().date;}
+function inView(d){return d>=viewFrom();}
+function viewBody(){return bodySorted().filter(function(r){return inView(r.date);});}
+function viewMeals(){return S.meals.filter(function(r){return inView(r.date);});}
+function viewTrain(){return S.train.filter(function(r){return inView(r.date);});}
+function calcView(){
+  const st=activeStage(),today=localTodayStr();
+  const day=Math.max(1,dayDiff(st.date,today)+1);
+  const planW=st.snap.weight-RATE/7*(day-1);
+  const pool=viewBody(),last=curVals(pool),w7=avg7('weight',pool);
+  const curW=last.weight!=null?last.weight:null;
+  const lost=curW!=null?st.snap.weight-curW:null;
+  const pct=Math.max(0,Math.min(100,lost/(st.snap.weight-GOALS.weight)*100));
+  const need=curW!=null?Math.max(0,curW-GOALS.weight):null;
+  const daysLeft=need!=null?Math.ceil(need/RATE*7):null;
+  const eta=daysLeft!=null?addDays(today,daysLeft):null;
+  return {st,day,planW,pool,last,curW,w7,lost,pct,need,daysLeft,eta,gap:curW!=null?curW-planW:null};
+}
+/* 减重分解：视角起点 → 最近一次实测 */
+function splitLoss(st,cur){
+  if(!cur||cur.weight==null||cur.bf==null)return null;
+  const dw=st.snap.weight-cur.weight;
+  const f0=st.snap.weight*st.snap.bf/100,f1=cur.weight*cur.bf/100;
+  const df=f0-f1,dm=+(dw-df).toFixed(2);
+  return {dw:+dw.toFixed(1),df:+df.toFixed(2),dm:dm,pct:dw>0?Math.round(df/dw*100):0,ffmOK:df>=0};
+}
+function fatColor(p){return p>=70?'var(--green)':p>=50?'var(--orange)':'var(--red)';}
+function fatLabel(p){return p>=70?'保肌良好':p>=50?'肌肉流失偏多':'需要放慢 / 加蛋白';}
+
+/* ===================== 阶段 / 里程碑 ===================== */
+function stageOptions(){
+  return S.stages.map(function(s,i){return '<option value="'+s.id+'"'+(s.id===S.activeStage?' selected':'')+'>'+esc(s.label)+(i===0?'（最早起点）':'')+(s.id===S.activeStage?' · 当前':'')+'</option>';}).join('');
+}
+function setActiveStage(id){S.activeStage=id;save();renderAll();toast('已切换视角');}
+function showStartForm(){const f=$id('startForm');f.style.display=f.style.display==='none'?'block':'none';if(f.style.display==='block'){$id('startDate').value=localTodayStr();const c=curVals();$id('startW').value=c.weight!=null?c.weight:'';$id('startBf').value=c.bf!=null?c.bf:'';$id('startWaist').value=c.waist!=null?c.waist:'';$id('startFfm').value='';}}
+function showMileForm(){const f=$id('mileForm');f.style.display=f.style.display==='none'?'block':'none';if(f.style.display==='block')$id('mileDate').value=localTodayStr();}
+function lastSnap(){const c=curVals();return {weight:c.weight,bf:c.bf,waist:c.waist,ffm:c.ffm};}
+function confirmStart(){
+  const d=$id('startDate').value||localTodayStr();
+  const w=n2($id('startW').value);
+  if(w==null){toast('填一个起点体重');return;}
+  const snap=lastSnap();snap.weight=w;
+  const bf=n2($id('startBf').value),waist=n2($id('startWaist').value),ffm=n2($id('startFfm').value);
+  if(bf!=null)snap.bf=bf;
+  if(waist!=null)snap.waist=waist;
+  if(ffm!=null)snap.ffm=ffm;
+  else if(snap.bf!=null)snap.ffm=+(w*(1-snap.bf/100)).toFixed(1);
+  const num=S.stages.length+1;
+  const st={id:uid(),date:d,label:'阶段'+['一','二','三','四','五','六','七','八'][num-1]+' · '+md(d)+' 重新出发',snap:snap};
+  S.stages.push(st);S.activeStage=st.id;save();renderAll();
+  toast('已设为起点 · Day 1');
+}
+function confirmMile(){
+  const d=$id('mileDate').value||localTodayStr();
+  const note=($id('mileNote').value||'').trim()||'一个值得记一下的日子';
+  S.milestones.unshift({id:uid(),date:d,note:note,snap:lastSnap()});
+  save();renderAll();toast('里程碑已记下');
+}
+function delMile(id){if(!confirm('删除这条里程碑？'))return;S.milestones=S.milestones.filter(function(x){return x.id!==id;});save();renderAll();}
+
+/* ===================== 主题 ===================== */
+function getTheme(){try{return localStorage.getItem('wb2_theme')||'auto';}catch(e){return 'auto';}}
+function sysDark(){return !!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches);}
+function applyTheme(t){
+  const d=t==='dark'||(t==='auto'&&sysDark()),h=document.documentElement;
+  h.classList.toggle('dark',d);h.style.colorScheme=d?'dark':'light';
+  const b=$id('themeBtn');if(b)b.textContent={auto:'自',light:'浅',dark:'深'}[t]||'自';
+}
+function cycleTheme(){
+  const order=['auto','light','dark'],next=order[(order.indexOf(getTheme())+1)%3];
+  try{localStorage.setItem('wb2_theme',next);}catch(e){}
+  applyTheme(next);toast('主题 · '+{auto:'跟随系统',light:'固定浅色',dark:'固定深色'}[next]);
+}
+if(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').addEventListener){
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){if(getTheme()==='auto')applyTheme('auto');});
+}
+
+/* ===================== 渲染：今日 ===================== */
+function renderToday(){
+  const v=calcView(),today=localTodayStr(),dow=new Date().getDay();
+  /* --- 阶段卡 --- */
+  let h='<div class="card hero"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">'+
+    '<div><div class="sub">当前阶段 · 第 '+(S.stages.indexOf(v.st)+1)+' / '+S.stages.length+' 个起点</div><div style="font-size:15px;font-weight:700;margin-top:2px">'+esc(v.st.label)+'</div></div>'+
+    '<div style="text-align:right"><div class="big mono">Day '+v.day+'</div><div class="sub">'+v.st.date+' 起</div></div></div>'+
+    '<div class="pbar"><i style="width:'+v.pct.toFixed(1)+'%"></i></div>'+
+    '<div class="kv"><span>起点 → 目标</span><b class="mono">'+f1(v.st.snap.weight)+' → '+GOALS.weight+' kg</b></div>'+
+    '<div class="kv"><span>计划线今天</span><b class="mono">'+f1(v.planW)+' kg</b></div>'+
+    '<div class="kv"><span>实际 · 最近一次</span><b class="mono">'+(v.curW!=null?f1(v.curW)+' kg':'未录入')+'</b></div>'+
+    (v.gap!=null?'<div class="kv"><span>与计划线</span><b class="mono '+(v.gap<=0.05?'gap-good':'gap-bad')+'">'+(Math.abs(v.gap)<0.05?'持平':(v.gap<0?'领先 ':'落后 ')+Math.abs(v.gap).toFixed(1)+' kg')+'</b></div>':'')+
+    '<div class="kv"><span>已减 / 还差</span><b class="mono">'+f1(v.lost)+' / '+f1(v.need)+' kg</b></div>'+
+    (v.daysLeft!=null?'<div class="kv"><span>按 0.4kg/周</span><b class="mono">'+v.daysLeft+' 天 · '+v.eta.replace(/-/g,'/')+'</b></div>':'')+
+    '<div class="hr"></div>'+
+    '<div style="margin-bottom:10px"><span class="lbl">切换起点 · 每个阶段都留着</span><select class="inp" style="width:100%;padding:8px 10px;font-size:12.5px" onchange="setActiveStage(this.value)">'+stageOptions()+'</select></div>'+
+    '<div class="btnrow"><button class="btn pri sm" onclick="showStartForm()">设为起点</button><button class="btn sm" onclick="showMileForm()">设为里程碑</button></div>'+
+    '<div id="startForm" style="display:none;margin-top:12px;background:#fff;border-radius:10px;padding:13px">'+
+      '<div class="lbl">设完立刻进入下一个阶段</div>'+
+      '<div class="grid3"><div><span class="lbl">日期</span><input type="date" class="inp" id="startDate"></div><div><span class="lbl">体重 kg</span><input type="number" step="0.1" class="inp" id="startW" placeholder="79.0"></div><div><span class="lbl">体脂 %</span><input type="number" step="0.1" class="inp" id="startBf" placeholder="27.0"></div></div>'+
+      '<div class="grid2" style="margin-top:8px"><div><span class="lbl">腰围 cm</span><input type="number" step="0.1" class="inp" id="startWaist" placeholder="86"></div><div><span class="lbl">去脂（可空，自动算）</span><input type="number" step="0.1" class="inp" id="startFfm" placeholder="自动"></div></div>'+
+      '<div class="note" style="margin:8px 0">Day 1 从这天算，旧阶段不删、上面随时切回。已预填最近一次，按当天实测改。</div>'+
+      '<button class="btn pri sm" onclick="confirmStart()">确认 · 从这天重新起算</button></div>'+
+    '<div id="mileForm" style="display:none;margin-top:12px;background:#fff;border-radius:10px;padding:13px">'+
+      '<div class="lbl">里程碑 · 当时的数据会自动存一张快照</div>'+
+      '<div class="grid2"><div><span class="lbl">日期</span><input type="date" class="inp" id="mileDate"></div><div><span class="lbl">一句话</span><input type="text" class="inp" id="mileNote" placeholder="破 75 / 第一次全程引体"></div></div>'+
+      '<button class="btn pri sm" style="margin-top:10px" onclick="confirmMile()">记下来</button></div>'+
+    '</div>';
+  /* 阶段一成就条 */
+  const dw=PHASE1.w0-PHASE1.w1,df=PHASE1.w0*PHASE1.bf0/100-PHASE1.w1*PHASE1.bf1/100;
+  h+='<div class="card achv" style="padding:14px 18px"><div class="sub">阶段一 · '+md(PHASE1.start)+' → '+md(PHASE1.end)+' · 一直留着</div>'+
+     '<div style="display:flex;align-items:baseline;gap:10px;margin-top:6px"><span class="big mono" style="font-size:24px">−'+dw.toFixed(1)+' kg</span><span class="mini">其中脂肪 '+df.toFixed(1)+' kg（'+Math.round(df/dw*100)+'%）</span></div>'+
+     '<div class="tinyline" style="margin-top:4px">'+f1(PHASE1.w0)+' → '+f1(PHASE1.w1)+' kg · 腰围 '+PHASE1.waist0+' → '+PHASE1.waist1+' cm</div></div>';
+  $id('stageCard').innerHTML=h;
+
+  /* --- 今日课表 --- */
+  const p=planByDay(dow),wk=weekTrainCount();
+  let t='<div class="card"><div class="card-title">今日课表 <span class="pill">本周 '+wk+'/3</span></div>';
+  if(p){
+    const done=S.train.some(function(r){return r.date===today&&r.plan===p.key;});
+    t+='<div style="display:flex;align-items:baseline;gap:9px"><span style="font-size:22px;font-weight:800">'+esc(p.label.split(' · ')[0])+'</span><span class="sub">'+esc(p.focus)+' · '+p.items.length+' 个动作 · 约 40 分钟</span></div>'+
+      '<div class="mini" style="margin-top:8px">主项：<b>'+esc(p.items[0][0])+'</b> · '+esc(p.items[0][1])+'</div>'+
+      '<div class="btnrow" style="margin-top:12px">'+(done?'<button class="btn on sm">今天已完成</button>':'<button class="btn pri sm" onclick="markTrain(\''+p.key+'\')">今天完成 · 点一下</button>')+
+      '<button class="btn sm" onclick="switchMain(\'train\')">看完整课表</button></div>';
+  }else{
+    t+='<div style="font-size:19px;font-weight:700">自由日</div><div class="mini" style="margin-top:6px">有空就踩 20-40 分钟有氧，心率 120-140、腿不酸。不排班、不记录、不考核。</div>'+
+      '<div class="btnrow" style="margin-top:12px"><button class="btn sm" onclick="switchMain(\'train\')">翻课表</button></div>';
+  }
+  t+='</div>';
+  $id('todayPlan').innerHTML=t;
+
+  /* --- 今日待填 --- */
+  const hasBody=S.body.some(function(r){return r.date===today;});
+  const hasMeal=S.meals.some(function(r){return r.date===today&&r.cal!=null&&r.cal!=='';});
+  const wks0=weekList(),cw0=wks0[0],pv0=wks0[1],ca0=cw0?weekAvg(cw0):null,pb0=pv0?weekAvg(pv0):null;
+  const kglDone=S.kgl===today;
+  const pBody=viewBody(),pTrain=viewTrain();
+  const lastB=pBody.length?pBody[pBody.length-1].date:null;
+  const lastT=pTrain.length?pTrain.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).slice(-1)[0].date:null;
+  const trainDone=p?S.train.some(function(r){return r.date===today&&r.plan===p.key;}):false;
+  let d='<div class="card"><div class="card-title">今天还有这些没填</div><div class="btnrow" style="gap:6px">'+
+    '<span class="chip '+(hasBody?'done':'todo')+'" onclick="switchMain(\'body\')">'+(hasBody?'✓':'○')+' 体测</span>'+
+    '<span class="chip '+(hasMeal?'done':'todo')+'" onclick="switchMain(\'diet\')">'+(hasMeal?'✓':'○')+' 饮食</span>'+
+    '<span class="chip '+(kglDone?'done':'todo')+'" onclick="markKgl()">'+(kglDone?'✓':'○')+' 凯格尔</span>'+
+    '<span class="chip '+(trainDone?'done':'todo')+'">'+(trainDone?'✓':(p?'○':'—'))+' 正式组</span></div>'+
+    '<div class="hr"></div><div class="kv"><span>距上次称重</span><b class="mono">'+(lastB?dayDiff(lastB,today)+' 天':'—')+'</b></div>'+
+    '<div class="kv"><span>距上次正式组</span><b class="mono">'+(lastT?dayDiff(lastT,today)+' 天':'—')+'</b></div>'+
+    '<div class="kv"><span>本周日均热量</span><b class="mono">'+(ca0!=null?Math.round(ca0).toLocaleString()+' kcal'+(pb0!=null?' · '+(ca0>pb0?'↑':'↓')+Math.abs(Math.round(ca0-pb0)):''):'—')+'</b></div>'+
+    '<div class="kv"><span>距上次备份</span><b class="mono" style="color:'+((S.lastBackup&&dayDiff(S.lastBackup,today)<=7)?'var(--green)':'var(--orange)')+'">'+
+      (S.lastBackup?(dayDiff(S.lastBackup,today)<=0?'今天':dayDiff(S.lastBackup,today)+' 天前'):'从未')+'</b></div></div>';
+  $id('todayTodo').innerHTML=d;
+
+  /* --- 凯格尔 --- */
+  $id('kglCard').innerHTML='<div class="card"><div class="card-title">凯格尔 · 每天</div>'+
+    '<div class="mini">3 组 × 10 次，慢收 3-5 秒 / 放松 3-5 秒，掺几次快速收放。挂在刷牙后或洗澡前，不挑时间。</div>'+
+    '<div class="btnrow" style="margin-top:11px">'+(kglDone?'<button class="btn on sm">今天已做</button>':'<button class="btn pri sm" onclick="markKgl()">今天做了</button>')+'</div></div>';
+
+  /* --- 里程碑 --- */
+  const ms=S.milestones.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+  let m='<div class="card"><div class="card-title">里程碑 · 可以回味</div>';
+  if(!ms.length)m+='<div class="note">还没有记录。</div>';
+  ms.slice(0,6).forEach(function(x){
+    const s=x.snap||{},lost=(s.weight!=null&&v.st.snap.weight!=null)?(v.st.snap.weight-s.weight):null;
+    m+='<div class="mile"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13px">'+esc(x.note)+'</b>'+
+      '<span class="sub mono">'+x.date+'</span></div>'+
+      '<div class="mini" style="margin-top:4px">'+(s.weight!=null?f1(s.weight)+' kg · 体脂 '+f1(s.bf)+'% · 腰围 '+f1(s.waist)+' cm':'当时未录体测')+
+      (lost!=null?' · 较当前视角起点 −'+f1(lost)+' kg':'')+'</div>'+
+      (!x.fixed?'<span class="tinyline" style="color:var(--text-3);cursor:pointer" onclick="delMile(\''+x.id+'\')">删除</span>':'')+'</div>';
+  });
+  m+='</div>';$id('mileCard').innerHTML=m;
+
+  /* --- 数据备份 --- */
+  $id('backupCard').innerHTML=backupCardHtml();
+}
+function backupCardHtml(){
+  const today=localTodayStr(),lb=S.lastBackup,d=lb?dayDiff(lb,today):null;
+  const state=!lb?'从未备份':(d<=0?'今天已备份':d+' 天前');
+  const col=(d!=null&&d<=7)?'var(--green)':'var(--orange)';
+  return '<div class="card"><div class="card-title">数据备份 <span class="pill">全量 · 不上传</span></div>'+
+    '<div class="kv"><span>上次备份</span><b class="mono" style="color:'+col+'">'+state+'</b></div>'+
+    '<div class="kv"><span>本机记录</span><b class="mono">'+S.body.length+' 体测 · '+S.meals.length+' 饮食 · '+S.train.length+' 训练</b></div>'+
+    '<div class="btnrow" style="margin-top:10px"><button class="btn pri sm" onclick="exportBackup()">导出备份</button>'+
+    '<button class="btn sm" onclick="$id(\'importFile\').click()">导入 / 恢复</button></div>'+
+    '<div class="note" style="margin-top:8px">导出的 JSON 发我，我就能读数据做分析。换设备、清缓存前记得导一次。</div></div>';
+}
+function weekTrainCount(){
+  const t=localTodayStr(),dow=new Date().getDay()||7,monday=addDays(t,-dow+1),sunday=addDays(monday,6);
+  return S.train.filter(function(r){return inView(r.date)&&r.date>=monday&&r.date<=sunday&&r.plan;}).length;
+}
+
+/* ===================== 渲染：训练 ===================== */
+let curPlanKey=null;
+function setPlanKey(k){curPlanKey=k;renderTrain();}
+function renderTrain(){
+  const dow=new Date().getDay(),todayPlan=planByDay(dow);
+  if(!curPlanKey)curPlanKey=todayPlan?todayPlan.key:'push';
+  const p=PLAN.find(function(x){return x.key===curPlanKey;})||PLAN[0];
+  const today=localTodayStr();
+  let h='<div class="seg">'+PLAN.map(function(x){return '<div class="'+(x.key===p.key?'on':'')+'" onclick="setPlanKey(\''+x.key+'\')">'+x.label+'</div>';}).join('')+'</div>';
+  h+='<div class="card"><div class="card-title">'+esc(p.label)+' <span class="pill">'+esc(p.focus)+'</span></div>'+
+     '<div class="mini" style="margin-bottom:10px"><b>热身</b> '+esc(p.warm)+'</div>'+
+     '<table class="tbl trainTbl"><thead><tr><th>动作</th><th>组 × 次</th><th>负荷</th></tr></thead><tbody>';
+  p.items.forEach(function(it,i){
+    h+='<tr><td class="nm">'+(i+1)+'. '+esc(it[0])+'</td><td class="mono">'+esc(it[1])+'</td><td>'+esc(it[2])+'</td></tr>'+
+       '<tr><td colspan="3" style="padding-top:0;color:var(--text-3);font-size:11px">'+esc(it[3])+'</td></tr>';
+  });
+  h+='</tbody></table><div class="note" style="margin-top:10px">组间休息：主项 90 秒 · 引体 120 秒 · 辅助 60 秒</div>'+
+     '<div class="mini" style="margin-top:6px"><b>冷身</b> '+esc(COOL)+'</div></div>';
+  h+='<div class="card"><div class="card-title">完成 · 只点一下</div>'+
+     '<div class="mini">不用记每个动作的重量和次数。想多说一句就写，不想写直接点完成。</div>'+
+     '<input type="text" class="inp" id="trainNote" placeholder="随手记（可空）例：引体 1/2 行程连拉 4 个" style="margin-top:10px">'+
+     '<div class="btnrow" style="margin-top:10px"><button class="btn pri sm" onclick="markTrain(\''+p.key+'\')">完成 '+esc(p.label.split(' · ')[0])+'</button></div>'+
+     '<div class="hr"></div><div class="kv"><span>本周正式组</span><b class="mono">'+weekTrainCount()+' / 3</b></div></div>';
+  const hist=viewTrain().slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,12);
+  h+='<div class="card"><div class="card-title">最近完成</div>';
+  if(!hist.length)h+='<div class="note">本阶段还没有完成记录。</div>';
+  hist.forEach(function(r){
+    const pn=(PLAN.find(function(x){return x.key===r.plan;})||{}).label||r.plan||r.type||'训练';
+    h+='<div class="kv"><span>'+r.date+' · '+esc(pn)+'</span><span class="sub">'+esc(r.note||'')+'</span></div>';
+  });
+  h+='</div>';
+  h+='<div class="card"><div class="card-title">进阶规则</div><table class="tbl"><tbody>'+
+     PROG.map(function(r){return '<tr><td class="nm">'+esc(r[0])+'</td><td>'+esc(r[1])+' → <b>'+esc(r[2])+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<div class="card"><div class="card-title">有氧 · 不进课表</div><div class="mini">其他日子有空就踩 20-40 分钟，心率 120-140、阻力低到腿不酸。不记录、不考核。</div>'+
+     '<div class="hr"></div><div class="fold" onclick="var e=$id(\'arsenalBox\');e.style.display=e.style.display===\'none\'?\'block\':\'none\'">正式组之外 · 随手组武器库（展开）</div>'+
+     '<div id="arsenalBox" style="display:none;margin-top:8px" class="mini">'+
+     '<b>单杠系</b>：悬垂举膝 ×8-10 · 悬垂 20 秒 · 拉一半 ×3 · 跳上慢放 ×1<br>'+
+     '<b>地板系</b>：俯卧撑 ×6-8 · 死虫式 ×8/侧<br>'+
+     '<b>站着做</b>：站姿提膝 ×20 · 自重深蹲 ×15<br>'+
+     '<span style="color:var(--orange)">不力竭，做到一半就停。</span></div></div>';
+  $id('trainArea').innerHTML=h;
+}
+function markTrain(key){
+  const today=localTodayStr();
+  const note=($id('trainNote')&&$id('trainNote').value||'').trim();
+  const i=S.train.findIndex(function(r){return r.date===today&&r.plan===key;});
+  if(i>=0)S.train[i].note=note||S.train[i].note;
+  else S.train.push({date:today,plan:key,note:note});
+  save();renderAll();toast('已记录 · 本周 '+weekTrainCount()+'/3');
+}
+function markKgl(){S.kgl=localTodayStr();save();renderAll();toast('已记下');}
+
+/* ===================== 渲染：饮食 ===================== */
+function weekMonday(d){const dt=new Date(d+'T00:00:00');const dow=dt.getDay()||7;return addDays(d,-dow+1);}
+function mealWeeks(){
+  const map={};
+  viewMeals().forEach(function(r){
+    const cal=n2(r.cal);if(cal==null)return;
+    const k=weekMonday(r.date);
+    if(!map[k])map[k]={start:k,days:0,cal:0,p:0,carb:0,pDays:0,cDays:0};
+    const o=map[k];o.days++;o.cal+=cal;
+    const pr=n2(r.p),cb=n2(r.carb);
+    if(pr!=null){o.p+=pr;o.pDays++;}
+    if(cb!=null){o.carb+=cb;o.cDays++;}
+  });
+  return map;
+}
+function weekList(){
+  const map=mealWeeks(),keys=Object.keys(map);
+  const floor=weekMonday(viewFrom());let cur=weekMonday(localTodayStr());const out=[];
+  const start=keys.length?floor:cur;
+  while(cur>=start&&out.length<26){out.push(map[cur]||{start:cur,days:0,cal:0,p:0,carb:0,pDays:0,cDays:0});cur=addDays(cur,-7);}
+  return out;
+}
+function weekAvg(o){return o&&o.days?o.cal/o.days:null;}
+function renderDiet(){
+  const today=localTodayStr();
+  const cur=S.meals.find(function(r){return r.date===today;})||{date:today,cal:'',carb:'',p:''};
+  const wks=weekList(),cw=wks[0]||{start:weekMonday(today),days:0,cal:0,p:0,carb:0,pDays:0,cDays:0},pv=wks[1];
+  const a=weekAvg(cw),b=pv?weekAvg(pv):null,diff=(a!=null&&b!=null&&b>0)?a-b:null;
+  let h='<div class="card"><div class="card-title">今天 · 全天加总</div>'+
+    '<div class="grid3">'+
+      '<div><span class="lbl">热量 kcal</span><input type="number" class="inp" id="mealCal" placeholder="1800" value="'+esc(cur.cal)+'"></div>'+
+      '<div><span class="lbl">碳水 g</span><input type="number" class="inp" id="mealCarb" placeholder="150" value="'+esc(cur.carb)+'"></div>'+
+      '<div><span class="lbl">蛋白 g</span><input type="number" class="inp" id="mealP" placeholder="140" value="'+esc(cur.p)+'"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:8px;align-items:flex-end;margin-top:10px">'+
+      '<div style="width:148px;flex-shrink:0"><span class="lbl">日期</span><input type="date" class="inp" id="mealDate" value="'+today+'"></div>'+
+      '<button class="btn pri sm" style="flex:1;height:36px" onclick="saveMeal()">保存</button></div>'+
+    '</div>';
+
+  h+='<div class="card weekHero"><div class="card-title">本周热量 · '+md(cw.start)+' – '+md(addDays(cw.start,6))+'</div>'+
+    '<div style="display:flex;align-items:baseline;gap:8px"><span class="big mono" style="font-size:32px">'+(a!=null?Math.round(a).toLocaleString():'还没记')+'</span><span class="sub">'+(a!=null?'kcal / 天 · '+cw.days+' 天有记录':'本周 0 条 · 记一条就有对比')+'</span></div>'+
+    '<div class="kv"><span>本周合计</span><b class="mono">'+(cw.cal?Math.round(cw.cal).toLocaleString()+' kcal':'—')+'</b></div>'+
+    '<div class="kv"><span>上周日均</span><b class="mono">'+(b!=null?Math.round(b).toLocaleString()+' kcal':'—')+'</b></div>'+
+    (diff!=null?'<div class="kv"><span>比上周</span><b class="mono" style="color:'+(diff>0?'var(--orange)':'var(--green)')+'">'+
+      (Math.abs(diff)<1?'基本持平':(diff>0?'多吃了 ':'少吃了 ')+Math.abs(Math.round(diff))+' kcal / 天（'+(diff>0?'+':'−')+Math.abs(diff/b*100).toFixed(1)+'%）')+'</b></div>'
+     :'<div class="note" style="margin-top:6px">上周没记录，记满两周就能比了。</div>')+
+    (a!=null&&b!=null?'<div class="wcmp"><div class="wrow"><span>上周</span><i style="width:'+Math.min(100,b/Math.max(a,b)*100)+'%;background:var(--wkPrev)"></i></div>'+
+    '<div class="wrow"><span>本周</span><i style="width:'+Math.min(100,a/Math.max(a,b)*100)+'%;background:linear-gradient(90deg,var(--blue),var(--purple))"></i></div></div>'+
+    '<div class="note" style="margin-top:4px">按日均比，周中也能看；只算有记录的日子。</div>':'')+'</div>';
+
+  const mx=Math.max.apply(null,wks.map(function(o){return weekAvg(o)||0;}).concat([1]));
+  h+='<div class="card"><div class="card-title">每周汇总 · 一周一行 <span class="pill">'+md(viewFrom())+' 起</span></div>';
+  if(!wks.length)h+='<div class="note">本阶段还没有热量记录，记一条就开始按周汇总。</div>';
+  wks.forEach(function(o,i){
+    const av=weekAvg(o),pvv=i+1<wks.length?weekAvg(wks[i+1]):null;
+    const dd=(av!=null&&pvv!=null)?av-pvv:null;
+    if(av==null){
+      h+='<div class="wkline empty"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:11.5px">'+md(o.start)+' – '+md(addDays(o.start,6))+(i===0?' <span class="pill">本周</span>':'')+'</b><span class="tinyline">未记录</span></div></div>';
+      return;
+    }
+    h+='<div class="wkline"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px">'+
+      '<b class="mono" style="font-size:12px">'+md(o.start)+' – '+md(addDays(o.start,6))+(i===0?' <span class="pill">本周</span>':'')+'</b>'+
+      '<span class="mono" style="font-size:12.5px;font-weight:700;white-space:nowrap">'+(av!=null?Math.round(av).toLocaleString()+' kcal':'未记录')+'</span></div>'+
+      '<div class="wbar"><i style="width:'+(av!=null?Math.max(3,av/mx*100):0)+'%;background:'+(i===0?'linear-gradient(90deg,var(--blue),var(--purple))':'linear-gradient(90deg,#9AA6FF,#C6AEFF)')+'"></i></div>'+
+      '<div class="tinyline">合计 '+(o.cal?Math.round(o.cal).toLocaleString()+' kcal':'—')+' · '+o.days+' 天'+
+        (o.pDays?' · 蛋白 '+Math.round(o.p/o.pDays)+'g/天':'')+(o.cDays?' · 碳水 '+Math.round(o.carb/o.cDays)+'g/天':'')+
+        (dd!=null?' · <span style="color:'+(dd>0?'var(--orange)':'var(--green)')+'">'+(dd>0?'↑':'↓')+Math.abs(Math.round(dd))+' kcal/天</span>':'')+'</div></div>';
+  });
+  h+='</div>';
+  $id('dietArea').innerHTML=h;
+}
+function saveMeal(){
+  const d=$id('mealDate').value||localTodayStr();
+  const o={date:d,cal:n2($id('mealCal').value),carb:n2($id('mealCarb').value),p:n2($id('mealP').value)};
+  const i=S.meals.findIndex(function(r){return r.date===d;});
+  if(i>=0)S.meals[i]=Object.assign({},S.meals[i],o);else S.meals.push(o);
+  save();renderAll();toast('已记 '+md(d));
+}
+
+/* ===================== 渲染：体测 ===================== */
+function spark(vals,color){
+  const a=vals.filter(function(x){return x!=null;});
+  if(a.length<2)return '<div class="note">至少两次记录才画得出曲线</div>';
+  const mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),rg=(mx-mn)||1;
+  const W=320,H=76,pts=a.map(function(v,i){return [10+i*(W-20)/(a.length-1),H-8-(v-mn)/rg*(H-18)];});
+  const line=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' ');
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="76" preserveAspectRatio="none">'+
+    '<path d="'+line+' L'+pts[pts.length-1][0].toFixed(1)+' '+H+' L'+pts[0][0].toFixed(1)+' '+H+' Z" fill="'+color+'" opacity="0.10"/>'+
+    '<path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+
+    pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2" fill="'+color+'"/>';}).join('')+'</svg>';
+}
+function renderBody(){
+  const today=localTodayStr(),v=calcView(),c=v.last;
+  const pool=v.pool.slice().sort(function(a,b){return a.date.localeCompare(b.date);});
+  let h='<div class="card"><div class="card-title">记一次 <span class="pill">留空的不影响</span></div>'+
+    '<div class="grid2"><div><span class="lbl">日期</span><input type="date" class="inp" id="bDate" value="'+today+'"></div><div><span class="lbl">体重 kg</span><input type="number" step="0.1" class="inp" id="bW" placeholder="'+(c.weight!=null?c.weight:'例 79.0')+'"></div></div>'+
+    '<div class="grid2" style="margin-top:8px"><div><span class="lbl">体脂率 %</span><input type="number" step="0.1" class="inp" id="bBf" placeholder="'+(c.bf!=null?c.bf:'例 27.0')+'"></div>'+
+    '<div><span class="lbl">腰围 cm</span><input type="number" step="0.1" class="inp" id="bWaist" placeholder="'+(c.waist!=null?c.waist:'例 86')+'"></div></div>'+
+    '<div class="grid2" style="margin-top:8px"><div><span class="lbl">去脂体重 kg（可空，自动算）</span><input type="number" step="0.1" class="inp" id="bFfm" placeholder="体重×(1−体脂%)"></div>'+
+    '<div><span class="lbl">备注（可空）</span><input type="text" class="inp" id="bNote" placeholder="空腹晨测"></div></div>'+
+    '<div class="fold" onclick="var e=$id(\'dimBox\');e.style.display=e.style.display===\'none\'?\'block\':\'none\'">＋ 更多围度</div>'+
+    '<div id="dimBox" style="display:none"><div class="grid4">'+
+      ['臀围','胸围','大腿','上臂'].map(function(n,i){return '<div><span class="lbl">'+n+' cm</span><input type="number" step="0.1" class="inp" id="bDim'+i+'"></div>';}).join('')+'</div></div>'+
+    '<button class="btn pri sm" style="margin-top:10px" onclick="saveBodyForm()">保存这次</button></div>';
+
+  /* 目标卡：大数字=当前值 */
+  h+='<div class="card"><div class="card-title">当前 / 目标</div><div class="grid2">'+
+    cell('体重',c.weight,GOALS.weight,'kg',true)+cell('体脂率',c.bf,GOALS.bf,'%',true)+
+    cell('腰围',c.waist,GOALS.waist,'cm',true)+cell('去脂体重',c.ffm,GOALS.ffm,'kg',false)+'</div>'+
+    '<div class="note" style="margin-top:10px">大数字是当前值，小字是目标。走势与达成率按近 7 次均值算，起点和里程碑用当次实测。</div></div>';
+
+  /* 曲线 */
+  const sm=smooth7(pool,'weight');
+  h+='<div class="card"><div class="card-title">体重走势 · 近 7 次均值</div>'+spark(sm,'#007AFF')+
+    '<div class="kv"><span>区间</span><b class="mono">'+(pool.length?f1(pool[0].weight)+' → '+f1(pool[pool.length-1].weight)+' kg':'—')+'</b></div>'+
+    '<div class="hr"></div><div class="sub">体脂率</div>'+spark(pool.map(function(r){return r.bf;}),'#FF9500')+
+    '<div class="hr"></div><div class="sub">腰围</div>'+spark(pool.map(function(r){return r.waist;}),'#AF52DE')+'</div>';
+
+  /* 脂肪 / 去脂分解 */
+  const wRec=pool.filter(function(r){return r.weight!=null&&r.bf!=null;});
+  let f='<div class="card"><div class="card-title">掉的里面，多少是脂肪</div>';
+  const wins=lossWindows(wRec,10,0.5);
+  if(wins.length){
+    const o=wins[wins.length-1],p=Math.max(0,Math.min(100,o.df/o.dw*100)),color=fatColor(p);
+    f+='<div class="kv"><span>'+md(o.a.date)+' → '+md(o.b.date)+'（'+dayDiff(o.a.date,o.b.date)+' 天）</span><b class="mono">'+f1(o.dw)+' kg</b></div>'+
+      '<div class="fbar"><i style="width:'+p+'%;background:'+color+'"></i><i style="width:'+(100-p)+'%;background:var(--inset)"></i></div>'+
+      '<div class="kv"><span>脂肪 '+f1(o.df)+' kg</span><b style="color:'+color+';font-size:13px">'+Math.round(p)+'% · '+fatLabel(p)+'</b></div>'+
+      '<div class="kv"><span>去脂 '+f1(o.dw-o.df)+' kg</span><span class="sub">≥70% 算保肌良好</span></div>';
+  }else f+='<div class="note">需要间隔 10 天以上、减重超过 0.5kg 的两条体脂记录才算得准。单次称重的误差就有这个量级。</div>';
+  f+='</div>';h+=f;
+
+  /* 记录列表 + 导入导出 */
+  h+='<div class="card"><div class="card-title">记录 · 本阶段 <span class="pill">'+pool.length+' 条</span></div>'+
+     '<div class="btnrow"><button class="btn sm" onclick="$id(\'importFile\').click()">导入数据 / 恢复备份</button>'+
+     '<button class="btn sm" onclick="exportBackup()">导出备份</button></div>'+
+     '<div class="note" style="margin-top:8px">所有数据只存在这台设备的浏览器里，不上传。换设备或清缓存前记得导出。</div><div class="hr"></div>';
+  pool.slice().reverse().slice(0,12).forEach(function(r){
+    h+='<div class="kv"><span>'+r.date+(r.note?' · '+esc(r.note):'')+'</span><b class="mono">'+(r.weight!=null?f1(r.weight)+' kg':'—')+(r.bf!=null?' · '+f1(r.bf)+'%':'')+(r.waist!=null?' · '+f1(r.waist)+'cm':'')+'</b></div>';
+  });
+  h+='</div>';
+  $id('bodyArea').innerHTML=h;
+}
+function cell(label,cur,goal,unit,lowerBetter){
+  const diff=cur!=null?(lowerBetter?cur-goal:goal-cur):null;
+  const txt=esc(label);
+  let tail='';
+  if(cur!=null){
+    if(Math.abs(diff)<0.05)tail='已达标';
+    else if(lowerBetter)tail=diff>0?'还差 '+f1(diff)+unit:'已低于目标 '+f1(-diff)+unit;
+    else tail=diff>0?'还差 '+f1(diff)+unit:'高于目标 '+f1(-diff)+unit;
+  }else tail='目标 '+goal+unit;
+  return '<div class="goal-item"><div class="goal-label">'+txt+'</div><div class="goal-val mono">'+(cur!=null?f1(cur):'—')+'<span style="font-size:12px;font-weight:500;color:var(--text-3)"> '+unit+'</span></div>'+
+    '<div class="sub">'+tail+'</div></div>';
+}
+function lossWindows(wRec,minDays,minLoss){
+  const out=[];
+  if(!wRec.length)return out;
+  let base=wRec[0];
+  for(let i=1;i<wRec.length;i++){
+    const b=wRec[i],dw=base.weight-b.weight;
+    if(dw>=minLoss&&dayDiff(base.date,b.date)>=minDays){out.push({a:base,b:b,dw:dw,df:base.weight*base.bf/100-b.weight*b.bf/100});base=b;}
+  }
+  return out;
+}
+function smooth7(pool,field){
+  const a=pool.filter(function(r){return r[field]!=null&&r[field]!=='';});
+  return a.map(function(_,i){const w=a.slice(Math.max(0,i-6),i+1);return w.reduce(function(s,r){return s+ +r[field];},0)/w.length;});
+}
+function saveBodyForm(){
+  const d=$id('bDate').value||localTodayStr();
+  const o={date:d};
+  [['weight','bW'],['bf','bBf'],['waist','bWaist'],['ffm','bFfm']].forEach(function(p){const v=n2($id(p[1]).value);if(v!=null)o[p[0]]=v;});
+  const note=($id('bNote').value||'').trim();if(note)o.note=note;
+  if(o.ffm==null&&o.weight!=null&&o.bf!=null)o.ffm=+(o.weight*(1-o.bf/100)).toFixed(1);
+  const dims={};['hip','chest','thigh','armRelax'].forEach(function(k,i){const v=n2($id('bDim'+i).value);if(v!=null)dims[k]=v;});
+  if(Object.keys(dims).length){dims.date=d;const j=S.dims.findIndex(function(r){return r.date===d;});if(j>=0)S.dims[j]=Object.assign({},S.dims[j],dims);else S.dims.push(dims);}
+  if(Object.keys(o).length===1){toast('至少填一个数');return;}
+  const i=S.body.findIndex(function(r){return r.date===d;});
+  if(i>=0)S.body[i]=Object.assign({},S.body[i],o);else S.body.push(o);
+  save();renderAll();toast('已记录 '+md(d));
+}
+function exportBackup(){
+  const out=Object.assign({},S,{type:'wb2_backup',exportedAt:new Date().toISOString(),lastBackup:localTodayStr()});
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='wb2_backup_'+localTodayStr().replace(/-/g,'')+'.json';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1200);
+  S.lastBackup=localTodayStr();save();renderToday();toast('备份已导出 · 文件在下载目录');
+}
+function doImport(e){
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=function(){
+    try{
+      const d=JSON.parse(rd.result);
+      if(d.type==='wb2_backup'||d.stages){
+        if(confirm('这是完整备份，会覆盖当前工作台数据。继续？')){S=Object.assign(defaultState(),d);save();renderAll();toast('备份已恢复');}
+        e.target.value='';return;
+      }
+      let cnt=0;
+      ['body','meals','train','dims'].forEach(function(k){
+        const arr=Array.isArray(d[k])?d[k]:[];const exist=S[k];
+        arr.forEach(function(r){
+          if(!r||!r.date)return;
+          const i=exist.findIndex(function(x){return x.date===r.date;});
+          if(i>=0)exist[i]=Object.assign({},r,exist[i]);else{exist.push(Object.assign({},r));cnt++;}
+        });
+      });
+      S.imported=true;save();renderAll();
+      toast('导入完成 · 新增 '+cnt+' 条');
+    }catch(err){toast('文件读不出来，换一个试试');}
+    e.target.value='';
+  };
+  rd.readAsText(f);
+}
+
+/* ===================== 渲染：分析 ===================== */
+function renderAnalysis(){
+  const v=calcView(),sp=splitLoss(v.st,v.last);
+  let h='<div class="card"><div class="card-title">'+esc(v.st.label)+' · 减重分解</div>';
+  if(sp){
+    const fp=Math.max(0,Math.min(100,sp.pct));
+    h+='<div style="display:flex;align-items:baseline;gap:10px"><span class="big mono">−'+f1(sp.dw)+'</span><span class="sub">kg</span></div>'+
+      '<div class="fbar"><i style="width:'+fp+'%;background:'+fatColor(sp.pct)+'"></i><i style="width:'+(100-fp)+'%;background:var(--inset)"></i></div>'+
+      '<div class="kv"><span>脂肪 '+f1(sp.df)+' kg</span><b class="mono" style="color:'+fatColor(sp.pct)+'">'+sp.pct+'%</b></div>'+
+      '<div class="kv"><span>去脂 '+f1(sp.dm)+' kg</span><span class="sub">'+fatLabel(sp.pct)+'</span></div>'+
+      '<div class="note" style="margin-top:6px">口径：视角起点用当次实测，当前用最近一次实测；走势与达成率用近 7 次均值。</div>';
+  }else h+='<div class="note">起点之后还没有体测记录。周六早上量完，数据就在这里。</div>';
+  h+='</div>';
+
+  /* 计划线 vs 实际 */
+  h+='<div class="card"><div class="card-title">计划线 vs 实际</div><div class="kv"><span>今天计划应是</span><b class="mono">'+f1(v.planW)+' kg</b></div>'+
+     '<div class="kv"><span>实际 · 最近一次</span><b class="mono">'+(v.curW!=null?f1(v.curW)+' kg':'—')+'</b></div>'+
+     (v.gap!=null?'<div class="kv"><span>差值</span><b class="mono" style="color:'+(v.gap<=0.05?'var(--green)':'var(--orange)')+'">'+(Math.abs(v.gap)<0.05?'持平':(v.gap<0?'领先 ':'落后 ')+Math.abs(v.gap).toFixed(1)+' kg')+'</b></div>':'')+
+     '<div class="kv"><span>目标进度</span><b class="mono">'+v.pct.toFixed(0)+'%</b></div>'+
+     '<div class="pbar"><i style="width:'+v.pct.toFixed(1)+'%"></i></div>'+
+     '<div class="note">0.4 kg/周。不亮红灯、不判失败，数字自己会走。</div></div>';
+
+  /* 每次称重的脂肪占比 */
+  const wRec=v.pool.filter(function(r){return r.weight!=null&&r.bf!=null;});
+  h+='<div class="card"><div class="card-title">每次变化的脂肪占比</div>';
+  if(lossWindows(wRec,10,0.5).length){
+    const wins2=lossWindows(wRec,10,0.5).slice(-6);
+    wins2.forEach(function(o){
+      const p=Math.max(0,Math.min(100,o.df/o.dw*100));
+      h+='<div style="display:flex;align-items:center;gap:9px;margin:7px 0"><span class="sub mono" style="width:74px">'+md(o.a.date)+'→'+md(o.b.date)+'</span>'+
+        '<div style="flex:1;height:8px;background:var(--inset);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:'+p+'%;background:'+fatColor(p)+'"></i></div>'+
+        '<b class="mono" style="font-size:11.5px;width:38px;text-align:right">'+Math.round(p)+'%</b></div>';
+    });
+    h+='<div class="note" style="margin-top:8px">≥70% 绿（保肌良好）· 50-70% 橙 · &lt;50% 红。</div>';
+  }else h+='<div class="note">至少两次同时有体重和体脂的记录。</div>';
+  h+='</div>';
+
+  /* 阶段列表：可追溯 */
+  h+='<div class="card"><div class="card-title">所有起点 · 点一下切视角</div>';
+  S.stages.forEach(function(s){
+    const c=curVals(bodySorted().filter(function(r){return r.date>=s.date;}));
+    const lost=c.weight!=null?s.snap.weight-c.weight:null;
+    const days=dayDiff(s.date,localTodayStr())+1;
+    h+='<div class="mile" style="border-left-color:'+(s.id===S.activeStage?'var(--blue)':'var(--bdr2)')+'" onclick="setActiveStage(\''+s.id+'\')">'+
+      '<div style="display:flex;justify-content:space-between"><b style="font-size:13px">'+esc(s.label)+(s.id===S.activeStage?' · 当前':'')+'</b><span class="sub mono">Day '+days+'</span></div>'+
+      '<div class="mini">'+s.date+' 起 · 起点 '+f1(s.snap.weight)+' kg'+(lost!=null?' · 已减 '+f1(lost)+' kg':'')+'</div></div>';
+  });
+  h+='<div class="note">设新起点不会覆盖任何东西，随时切回最早那个看全程。</div></div>';
+
+  /* 里程碑时间线 */
+  const ms=S.milestones.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+  h+='<div class="card"><div class="card-title">里程碑时间线</div>';
+  if(!ms.length)h+='<div class="note">还没有。</div>';
+  ms.forEach(function(x){
+    const s=x.snap||{};
+    h+='<div class="mile"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">'+esc(x.note)+'</b><span class="sub mono">'+x.date+'</span></div>'+
+      '<div class="mini">'+(s.weight!=null?f1(s.weight)+' kg · '+f1(s.bf)+'% · 腰 '+f1(s.waist)+' cm':'当时未录体测')+'</div></div>';
+  });
+  h+='</div>';
+  $id('analysisArea').innerHTML=h;
+}
+
+/* ===================== 渲染：生活（愿望 / 补剂） ===================== */
+function renderWish(){
+  let html='<div class="card" style="margin-top:12px"><div class="card-title">🎯 愿望清单</div><div class="note" style="margin-bottom:12px">想买的、计划买的，想好了再下手</div>';
+  if(!S.wish.length)html+='<div class="note" style="text-align:center;padding:20px 0">清单是空的</div>';
+  S.wish.forEach(function(it,i){
+    const bc=it.priority==='高'?'var(--red)':it.priority==='中'?'var(--orange)':'var(--text-3)';
+    html+='<div style="background:var(--inset);border-radius:10px;padding:14px;margin-bottom:10px;border-left:4px solid '+bc+'">'+
+      '<div style="display:flex;align-items:flex-start;gap:9px"><span style="font-size:20px">'+(it.icon||'•')+'</span><div style="flex:1;min-width:0">'+
+      '<div style="font-size:14px;font-weight:600">'+esc(it.name)+'</div>'+
+      '<div style="font-size:11px;color:var(--text-3);margin-top:2px">'+(it.price?'预算 ¥'+esc(it.price):'')+(it.timing?' · '+esc(it.timing):'')+'</div>'+
+      (it.note?'<div style="font-size:11.5px;color:var(--text-2);line-height:1.65;margin-top:6px">'+esc(it.note)+'</div>':'')+'</div>'+
+      '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span style="font-size:10px;padding:2px 8px;border-radius:9px;background:var(--inset);color:'+bc+';font-weight:600">'+esc(it.status||'待定')+'</span>'+
+      '<span onclick="delWish('+i+')" style="font-size:11px;color:var(--text-3);cursor:pointer">删除</span></div></div></div>';
+  });
+  html+='<button class="btn sm" style="width:100%;border-style:dashed" onclick="toggleWishForm()">＋ 手动添加一项</button>'+
+    '<div id="wishForm" style="display:none;margin-top:12px;background:var(--inset);border-radius:10px;padding:14px">'+
+    '<div style="margin-bottom:8px"><span class="lbl">名称</span><input type="text" class="inp" id="wName" placeholder="想买的东西"></div>'+
+    '<div class="grid2"><div><span class="lbl">预算</span><input type="text" class="inp" id="wPrice"></div><div><span class="lbl">时机</span><input type="text" class="inp" id="wTiming"></div></div>'+
+    '<div style="margin-top:8px"><span class="lbl">备注</span><textarea class="inp" id="wNote" placeholder="型号、渠道、注意事项"></textarea></div>'+
+    '<button class="btn pri sm" style="margin-top:10px" onclick="addWish()">加入清单</button></div></div>';
+  $id('wishArea').innerHTML=html;
+}
+function toggleWishForm(){const f=$id('wishForm');f.style.display=f.style.display==='none'?'block':'none';}
+function addWish(){
+  const name=($id('wName').value||'').trim();if(!name){toast('填个名称');return;}
+  S.wish.unshift({icon:'🛒',name:name,status:'待购入',priority:'中',price:($id('wPrice').value||'').trim(),note:($id('wNote').value||'').trim(),timing:($id('wTiming').value||'').trim()});
+  save();renderWish();toast('已加入清单');
+}
+function delWish(i){if(!confirm('删除「'+S.wish[i].name+'」？'))return;S.wish.splice(i,1);save();renderWish();}
+function renderSupp(){
+  const block=function(title,list,accent){
+    let h2='<div class="card"><div class="card-title">'+title+'</div>';
+    list.forEach(function(s){h2+='<div class="supp-item"><div><div class="sn">'+s.n+'</div>'+(s.d?'<div class="sd">'+s.d+'</div>':'')+'</div><div class="sr"'+(accent?' style="color:'+accent+'"':'')+'>'+s.r+'</div></div>';});
+    return h2+'</div>';
+  };
+  $id('suppArea').innerHTML=block('✅ 继续吃 · 吃完补货',SUPP_KEEP,'var(--green)')+block('🤔 可留可去 · 吃完看情况',SUPP_MAYBE)+block('❌ 吃完不补',SUPP_DROP,'var(--red)')+
+    '<div class="card"><div class="card-title">⚠️ 他达拉非 5mg</div><div class="mini">这是处方药，不是补剂。停不停、继续不继续，问开药的医生，别自己决定。</div></div>';
+}
+
+/* ===================== 导航 / 启动 ===================== */
+function renderAll(){renderToday();renderTrain();renderDiet();renderBody();renderAnalysis();renderWish();renderSupp();}
 function switchMain(name){
   document.querySelectorAll('.main-tab').forEach(function(el){el.classList.toggle('active',el.dataset.main===name);});
   document.querySelectorAll('.main-panel').forEach(function(el){el.classList.toggle('active',el.id==='panel-'+name);});
-  if(name==='paipan'){
-    _pzSchedule=null; // 每次进入重算，避免跨天/跨时辰用旧盘
-    renderPZRecommend();renderPZDetail();renderPZInfo();
-  }
+  if(name==='today')renderToday();
+  if(name==='train')renderTrain();
+  if(name==='diet')renderDiet();
+  if(name==='body')renderBody();
+  if(name==='analysis')renderAnalysis();
+  if(name==='life'){renderWish();renderSupp();}
+  if(name==='paipan'){_pzSchedule=null;renderPZRecommend();renderPZDetail();renderPZInfo();}
+  window.scrollTo(0,0);
 }
 function switchSub(name){
-  if(name==='pz-recommend')renderPZRecommend();
-  else if(name==='pz-detail')renderPZDetail();
-  else if(name==='pz-info')renderPZInfo();
+  if(name==='pz-recommend')renderPZRecommend();else if(name==='pz-detail')renderPZDetail();else if(name==='pz-info')renderPZInfo();
   document.querySelectorAll('.sub-tab').forEach(function(el){el.classList.toggle('active',el.dataset.sub===name);});
   document.querySelectorAll('.sub-panel').forEach(function(el){el.classList.toggle('active',el.id==='sub-'+name);});
 }
-
-// ===================== 训练数据 =====================
-// 目标参考（2026/11/11 主人确认：70kg / 19% / 80cm / 56.5kg）
-const GOALS={weight:70,bf:19,waist:80,ffm:56.5};
-// 序时速率起点：6/7 87.8kg（历史锚点，固定）
-const RATE_START={date:'2026-06-07',w:87.8};
-
-const PLAN=[
-  {
-    name:'推',focus:'胸 · 肩 · 手臂',dur:'15-20 分钟',
-    main:[
-      {n:'俯卧撑',s:'4 组 × 接近力竭（记次数）',w:'自重',t:'2 秒慢下、快速起，组间 60-90 秒。每组次数记下来，总数涨就是进步。第一组可用快速俯卧撑当热身'},
-      {n:'哑铃侧平举',s:'3 组 × 12-15 次',w:'7.5kg/手',t:'肘微屈固定角度，抬到与肩平就停，绝不耸肩'},
-      {n:'哑铃弯举',s:'3 组 × 12-15 次',w:'7.5kg/手',t:'大臂夹紧体侧不动，下放 2 秒慢放，别甩腰'}
-    ]
-  },
-  {
-    name:'拉',focus:'背 · 引体',dur:'15-20 分钟',
-    main:[
-      {n:'部分幅度引体 + 离心',s:'3 组 × 5 次',w:'自重（踩凳）',t:'踩凳到顶 → 落 1/4 → 主动拉回 ×4 → 第 5 次 5 秒慢放到手臂伸直。轻松了就加深行程：1/4→1/3→1/2→全程'},
-      {n:'单臂哑铃划船',s:'4 组 × 12-15 次',w:'12.5kg',t:'肘往髋部方向拉，动作前先沉肩'}
-    ]
-  },
-  {
-    name:'腿',focus:'臀 · 后链',dur:'20-25 分钟',
-    main:[
-      {n:'保加利亚分腿蹲',s:'4 组 × 10 次/侧',w:'7.5-12.5kg/手',t:'后脚搭凳，前脚多迈一步，躯干直立。平衡难可扶墙'},
-      {n:'单腿硬拉 · 扶墙版',s:'3 组 × 10 次/侧',w:'7.5-12.5kg 单手持',t:'躯干前倾放平、后腿后伸，骨盆不歪。大腿后侧酸=到位'}
-    ]
-  }
-];
-
-// ===================== 身体数据（极简） =====================
-const BODY_KEY='wb_body';
-const SEED=[{date:'2026-11-04',weight:77.7,bf:25.8,ffm:57.7,waist:86.5}];
-function getBody(){
-  try{
-    const a=JSON.parse(localStorage.getItem(BODY_KEY)||'null');
-    if(Array.isArray(a)&&a.length)return a;
-  }catch(e){}
-  return SEED.slice();
-}
-function setBody(a){localStorage.setItem(BODY_KEY,JSON.stringify(a));}
-function latestBody(){
-  const a=getBody().slice().sort(function(x,y){return x.date.localeCompare(y.date);});
-  return a[a.length-1]||{};
-}
-function saveBodyFields(obj){
-  const today=localTodayStr();
-  const a=getBody();
-  let idx=-1;
-  for(let i=0;i<a.length;i++)if(a[i].date===today)idx=i;
-  if(idx>=0){a[idx]=Object.assign({},a[idx],obj);}
-  else{a.push(Object.assign({date:today},obj));}
-  setBody(a);
-  renderGoal();renderEntry();
-  toast('已记录 '+today.slice(5).replace('-','/'));
-}
-
-// ===================== 目标参考 =====================
-function calcEta(){
-  const lb=latestBody();
-  const w=parseFloat(lb.weight);
-  if(!w||w<=GOALS.weight)return null;
-  const d0=new Date(RATE_START.date+'T00:00:00');
-  const d1=new Date(lb.date+'T00:00:00');
-  const days=Math.max(1,Math.round((d1-d0)/86400000));
-  const rate=(RATE_START.w-w)/(days/7); // kg/周
-  if(rate<=0)return null;
-  return {rate:rate,daysLeft:Math.round((w-GOALS.weight)/rate*7),date:lb.date,w:w};
-}
-// 取最近一次非空值（本次没填就沿用上次）
-function lastVal(field){
-  const a=getBody().slice().sort(function(x,y){return x.date.localeCompare(y.date);});
-  for(let i=a.length-1;i>=0;i--)if(a[i][field]!=null)return a[i][field];
-  return null;
-}
-// 当前各值：本日有就用本日，没填就回退；去脂体重可由体重×（1-体脂）推算
-function curVals(){
-  const lb=latestBody();
-  let ffm=lb.ffm;
-  if(ffm==null&&lb.weight!=null&&lb.bf!=null)ffm=+(lb.weight*(1-lb.bf/100)).toFixed(1);
-  if(ffm==null)ffm=lastVal('ffm');
-  return {
-    weight:lb.weight!=null?lb.weight:lastVal('weight'),
-    bf:lb.bf!=null?lb.bf:lastVal('bf'),
-    waist:lb.waist!=null?lb.waist:lastVal('waist'),
-    ffm:ffm
-  };
-}
-function renderGoal(){
-  const lb=latestBody(),eta=calcEta(),cv=curVals();
-  const cell=function(label,goal,cur,u,lowerBetter){
-    const big=cur==null?'<span style="color:var(--text-3);font-size:16px">未记录</span>':cur+'<span class="u">'+u+'</span>';
-    let sub;
-    if(cur==null)sub='目标 '+goal+u;
-    else{
-      const diff=(parseFloat(cur)-goal).toFixed(1);
-      if(lowerBetter)sub=diff>0?'目标 '+goal+u+' · <b style="color:var(--blue)">还差 '+diff+'</b>':'目标 '+goal+u+' · <b style="color:var(--green)">已达标</b>';
-      else sub=diff<0?'目标 '+goal+u+' · <b style="color:var(--blue)">还差 '+(-diff).toFixed(1)+'</b>':'目标 '+goal+u+' · <b style="color:var(--green)">高于目标 '+diff+'</b>';
-    }
-    return '<div class="goal-item"><div class="goal-label">'+label+'</div><div class="goal-val">'+big+'</div><div class="goal-cur" style="margin-top:4px;font-size:11px;color:var(--text-2)">'+sub+'</div></div>';
-  };
-  let html='<div class="card" style="margin-top:12px">'+
-    '<div class="card-title">🎯 整体目标参考</div>'+
-    '<div class="goal-grid">'+
-      cell('体重',GOALS.weight,cv.weight,'kg',true)+
-      cell('体脂率',GOALS.bf,cv.bf,'%',true)+
-      cell('腰围',GOALS.waist,cv.waist,'cm',true)+
-      cell('去脂体重',GOALS.ffm,cv.ffm,'kg',false)+
-    '</div>';
-  if(eta){
-    const etaDate=new Date();etaDate.setDate(etaDate.getDate()+eta.daysLeft);
-    const ds=(etaDate.getMonth()+1)+'月'+etaDate.getDate()+'日';
-    html+='<div class="eta-bar">按 6/7 至今速率（<b>'+eta.rate.toFixed(2)+' kg/周</b>），预计还需 <b>'+eta.daysLeft+' 天</b>（约 '+ds+'）到 '+GOALS.weight+'kg</div>';
-  }else if(lb.weight&&parseFloat(lb.weight)<=GOALS.weight){
-    html+='<div class="eta-bar">已到达目标区间，保持即可。</div>';
-  }else{
-    html+='<div class="eta-bar">记一次体重就能算出预计天数。</div>';
-  }
-  html+=renderDelta();
-  html+='</div>';
-  $id('goalCard').innerHTML=html;
-}
-
-// 较上次称重：脂肪/肌肉分解
-function renderDelta(){
-  const a=getBody().slice().sort(function(x,y){return x.date.localeCompare(y.date);});
-  // 找最近两条同时有体重+体脂的记录
-  const valid=a.filter(function(r){return r.weight!=null&&r.bf!=null;});
-  if(valid.length<2)return '';
-  const cur=valid[valid.length-1],prev=valid[valid.length-2];
-  const dw=cur.weight-prev.weight;
-  if(Math.abs(dw)<0.05)return '';
-  const dFat=cur.weight*cur.bf/100-prev.weight*prev.bf/100;
-  const dLean=dw-dFat;
-  const fatPct=dFat/dw*100;
-  const days=Math.round((new Date(cur.date)-new Date(prev.date))/86400000);
-  let verdict,color;
-  if(dw<0){ // 减重期：脂肪占比越高越好
-    if(fatPct>=70){verdict='保肌良好';color='var(--green)';}
-    else if(fatPct>=50){verdict='肌肉流失偏多';color='var(--orange)';}
-    else{verdict='肌肉流失严重';color='var(--red)';}
-  }else{ // 增重期：脂肪占比越低越好
-    if(fatPct<=30){verdict='干净增重';color='var(--green)';}
-    else{verdict='长的多是脂肪';color='var(--orange)';}
-  }
-  const f=function(x){return (x>0?'+':'')+x.toFixed(1);};
-  return '<div class="eta-bar" style="margin-top:6px">较 '+prev.date.slice(5).replace('-','/')+'（'+days+' 天前）：体重 <b>'+f(dw)+'kg</b> = 脂肪 <b>'+f(dFat)+'</b> + 去脂 <b>'+f(dLean)+'</b>，脂肪占比 <b style="color:'+color+'">'+Math.abs(fatPct).toFixed(0)+'%</b> · '+verdict+'</div>';
-}
-
-// ===================== 极简录入 =====================
-function renderEntry(){
-  const lb=curVals();
-  const a=getBody().slice().sort(function(x,y){return y.date.localeCompare(x.date);}).slice(0,3);
-  const recent=a.map(function(r){
-    const p=[];
-    if(r.weight!=null)p.push(r.weight+'kg');
-    if(r.bf!=null)p.push(r.bf+'%');
-    if(r.ffm!=null)p.push('去脂'+r.ffm);
-    if(r.waist!=null)p.push('腰'+r.waist);
-    return r.date.slice(5).replace('-','/')+' '+p.join(' · ');
-  }).join('<br>');
-  $id('entryArea').innerHTML=
-    '<details class="entry" open><summary>⚖️ 体重 / 体脂率 / 去脂体重<span class="hint">'+ (lb.weight!=null?lb.weight+'kg':'未记录') +'</span></summary>'+
-      '<div class="entry-body">'+
-        '<div class="inp-row"><label>体重</label><input type="number" step="0.05" id="inW" placeholder="77.7" value="'+(lb.weight!=null?lb.weight:'')+'"><span style="font-size:12px;color:var(--text-3)">kg</span></div>'+
-        '<div class="inp-row"><label>体脂率</label><input type="number" step="0.1" id="inBF" placeholder="25.8" value="'+(lb.bf!=null?lb.bf:'')+'"><span style="font-size:12px;color:var(--text-3)">%</span></div>'+
-        '<div class="inp-row"><label>去脂体重</label><input type="number" step="0.1" id="inFFM" placeholder="57.7" value="'+(lb.ffm!=null?lb.ffm:'')+'"><span style="font-size:12px;color:var(--text-3)">kg</span></div>'+
-        '<button class="btn-save" onclick="saveBody()">保存到 '+localTodayStr().slice(5).replace('-','/')+'</button>'+
-        '<div class="recent-line">最近记录<br>'+recent+'</div>'+
-      '</div></details>'+
-    '<details class="entry"><summary>📏 腰围<span class="hint">'+(lb.waist!=null?lb.waist+'cm':'未记录')+'</span></summary>'+
-      '<div class="entry-body">'+
-        '<div class="inp-row"><label>腰围</label><input type="number" step="0.5" id="inWaist" placeholder="86.5" value="'+(lb.waist!=null?lb.waist:'')+'"><span style="font-size:12px;color:var(--text-3)">cm</span></div>'+
-        '<button class="btn-save" onclick="saveWaist()">保存到 '+localTodayStr().slice(5).replace('-','/')+'</button>'+
-        '<div class="recent-line">同一部位、同一时间量（早起空腹、肚脐水平）</div>'+
-      '</div></details>'+
-    '<div style="text-align:center;margin:10px 0 2px"><span onclick="exportBackup()" style="font-size:12.5px;color:var(--blue);cursor:pointer">⬇️ 备份数据（发给 AI 分析用）</span></div>';
-}
-function exportBackup(){
-  const data={exportDate:localTodayStr(),body:getBody(),wish:getWish()};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='workbench_backup_'+localTodayStr().replace(/-/g,'')+'.json';
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);
-  toast('已导出备份');
-}
-function saveBody(){
-  const w=parseFloat($id('inW').value),bf=parseFloat($id('inBF').value),ffm=parseFloat($id('inFFM').value);
-  const o={};
-  if(!isNaN(w)&&w>0)o.weight=w;
-  if(!isNaN(bf)&&bf>0)o.bf=bf;
-  if(!isNaN(ffm)&&ffm>0)o.ffm=ffm;
-  if(!Object.keys(o).length){toast('至少填一项');return;}
-  saveBodyFields(o);
-}
-function saveWaist(){
-  const v=parseFloat($id('inWaist').value);
-  if(isNaN(v)||v<=0){toast('填个腰围');return;}
-  saveBodyFields({waist:v});
-}
-
-// ===================== 训练计划 =====================
-let curPlan=0;
-function setPlan(i){curPlan=i;renderPlan();}
-function renderPlan(){
-  const tabs=PLAN.map(function(p,i){
-    return '<div class="seg-item'+(i===curPlan?' on':'')+'" onclick="setPlan('+i+')">'+p.name+'</div>';
-  }).join('');
-  let html='<div class="seg">'+tabs+'</div>';
-  const p=PLAN[curPlan];
-  html+='<div class="plan-card">'+
-    '<div class="plan-head"><div>'+
-      '<div class="plan-name">'+p.name+'日</div>'+
-      '<div class="plan-focus">'+p.focus+'</div>'+
-    '</div><div class="plan-dur">'+p.dur+'</div></div>'+
-    '<div class="plan-sec">正式组</div>';
-  p.main.forEach(function(m,i){
-    html+='<div class="act-item"><div class="act-idx">'+(i+1)+'</div><div class="act-body">'+
-      '<div class="act-name">'+m.n+'</div>'+
-      '<div class="act-spec">'+m.s+(m.w?' · '+m.w:'')+'</div>'+
-      '<div class="act-tip">'+m.t+'</div>'+
-    '</div></div>';
-  });
-  html+='</div>';
-  $id('planArea').innerHTML=html;
-}
-
-// ===================== 愿望清单 =====================
-const WISH_KEY='wb_wish';
-const WISH_SEED=[
-  {icon:'👓',name:'林德伯格眼镜框（5选1）',status:'待购入',priority:'高',price:'2000-3000',note:'Strip Titanium 9859 眉线框首选；Blok Titanium 4256 方框备选。颜色 U9 哑光黑或深枪灰，中号 50mm。南京/上海试框记型号 → 香港买框+内地配镜片',timing:'2026 双11'},
-  {icon:'🔬',name:'蔡司新清锐 1.60 铂金膜',status:'待购入',priority:'高',price:'500-700',note:'5 年满意度已验证，膜层耐用。度数 325/350 无散光。智锐有大折扣则优先智锐',timing:'与镜框同步'},
-  {icon:'🌿',name:'Coral Aria 大地调扩香精油 200ml',status:'待购入',priority:'高',price:'~400',note:'阿联酋品牌，最接近大地原版的替代。需配扩香机，建议先试小样',timing:'观夏用完再买'}
-];
-function getWish(){
-  try{
-    const a=JSON.parse(localStorage.getItem(WISH_KEY)||'null');
-    if(Array.isArray(a))return a;
-  }catch(e){}
-  const seed=WISH_SEED.slice();
-  try{localStorage.setItem(WISH_KEY,JSON.stringify(seed));}catch(e){}
-  return seed;
-}
-function setWish(a){localStorage.setItem(WISH_KEY,JSON.stringify(a));}
-function renderWish(){
-  const list=getWish();
-  let html='<div class="card" style="margin-top:12px"><div class="card-title">🎯 愿望清单</div>'+
-    '<div style="font-size:11.5px;color:var(--text-3);margin-bottom:12px">想买的、计划买的，想好了再下手</div>';
-  if(!list.length)html+='<div style="text-align:center;color:var(--text-3);font-size:12px;padding:24px 0">清单是空的</div>';
-  list.forEach(function(it,i){
-    const bc=it.priority==='高'?'var(--red)':it.priority==='中'?'var(--orange)':'var(--text-3)';
-    html+='<div style="background:var(--inset);border-radius:10px;padding:14px;margin-bottom:10px;border-left:4px solid '+bc+'">'+
-      '<div style="display:flex;align-items:flex-start;gap:9px">'+
-        '<span style="font-size:20px;flex-shrink:0">'+(it.icon||'•')+'</span>'+
-        '<div style="flex:1;min-width:0">'+
-          '<div style="font-size:14px;font-weight:600;color:var(--text)">'+esc(it.name)+'</div>'+
-          '<div style="font-size:11px;color:var(--text-3);margin-top:2px">'+(it.price?'预算 ¥'+esc(it.price):'')+(it.timing?' · '+esc(it.timing):'')+'</div>'+
-          (it.note?'<div style="font-size:11.5px;color:var(--text-2);line-height:1.65;margin-top:6px">'+esc(it.note)+'</div>':'')+
-        '</div>'+
-        '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">'+
-          '<span style="font-size:10px;padding:2px 8px;border-radius:9px;background:rgba(0,0,0,0.05);color:'+bc+';font-weight:600">'+esc(it.status||'待定')+'</span>'+
-          '<span onclick="delWish('+i+')" style="font-size:11px;color:var(--text-3);cursor:pointer;padding:2px 4px">删除</span>'+
-        '</div>'+
-      '</div></div>';
-  });
-  html+='<button onclick="toggleWishForm()" style="width:100%;padding:11px;background:var(--card);border:1px dashed var(--bdr2);border-radius:10px;color:var(--text-2);font-size:13px;cursor:pointer;margin-top:4px">＋ 手动添加一项</button>'+
-    '<div id="wishForm" style="display:none;margin-top:12px;background:var(--inset);border-radius:10px;padding:14px">'+
-      '<div class="inp-row"><label>名称</label><input type="text" id="wName" placeholder="想买的东西"></div>'+
-      '<div class="inp-row"><label>预算</label><input type="text" id="wPrice" placeholder="500-800"></div>'+
-      '<div class="inp-row"><label>优先级</label><select id="wPri" style="flex:1;padding:9px 11px;border-radius:8px;font-size:13px"><option value="高">高</option><option value="中">中</option><option value="低">低</option></select></div>'+
-      '<div class="inp-row"><label>状态</label><input type="text" id="wStatus" placeholder="待购入" value="待购入"></div>'+
-      '<div class="inp-row"><label>时机</label><input type="text" id="wTiming" placeholder="双11 / 年终"></div>'+
-      '<div style="margin-bottom:10px"><div style="font-size:11px;color:var(--text-3);margin-bottom:5px">备注</div><textarea id="wNote" placeholder="型号、渠道、注意事项" style="width:100%;height:70px;background:var(--card);border:1px solid var(--bdr2);border-radius:8px;padding:9px;font-size:12px;color:var(--text);outline:none;resize:vertical;font-family:inherit"></textarea></div>'+
-      '<button class="btn-save" onclick="addWish()">加入清单</button>'+
-    '</div></div>';
-  $id('wishArea').innerHTML=html;
-}
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function toggleWishForm(){
-  const f=$id('wishForm');
-  f.style.display=f.style.display==='none'?'block':'none';
-}
-function addWish(){
-  const name=($id('wName').value||'').trim();
-  if(!name){toast('填个名称');return;}
-  const list=getWish();
-  list.unshift({
-    icon:'🛒',name:name,status:($id('wStatus').value||'待购入').trim(),
-    priority:$id('wPri').value,price:($id('wPrice').value||'').trim(),
-    note:($id('wNote').value||'').trim(),timing:($id('wTiming').value||'').trim()
-  });
-  setWish(list);renderWish();toast('已加入清单');
-}
-function delWish(i){
-  const list=getWish();
-  if(!confirm('删除「'+list[i].name+'」？'))return;
-  list.splice(i,1);setWish(list);renderWish();
-}
-
-// ===================== 补剂清单 =====================
-// 2026/11/11 与主人确认：留 4 项 + 待定 3 项 + 砍 5 项；他达拉非为处方药，遵医嘱
-const SUPP_KEEP=[
-  {n:'肌酸',d:'5g / 天',r:'唯一证据最强'},
-  {n:'D3+K2',d:'1粒 / 天',r:'室内工作普遍不足'},
-  {n:'甘氨酸镁',d:'4粒 / 天',r:'睡眠 · 抽筋'},
-  {n:'蛋白粉',d:'每晚 2 勺',r:'补蛋白缺口，替代部分晚餐'}
-];
-const SUPP_MAYBE=[
-  {n:'ADAM 多维',d:'2粒 / 天',r:'饮食杂就留着'},
-  {n:'KSM-66',d:'1粒 / 天',r:'连吃 8 周才见效'},
-  {n:'鱼油',d:'1种 / 天',r:'海力生EPA 和 Blackmores 二选一，EPA+DHA≥1g'}
-];
-const SUPP_DROP=[
-  {n:'柠檬酸钙',r:'多维已含钙，高剂量有争议'},
-  {n:'CoQ10',r:'没吃他汀，收益接近零'},
-  {n:'精氨酸+瓜氨酸',r:'泵感类，证据弱'},
-  {n:'UC-II',r:'关节没症状'},
-  {n:'胶原蛋白肽',r:'证据最弱，最贵'}
-];
-function renderSupp(){
-  const block=function(title,list,accent){
-    let h='<div class="card"><div class="card-title">'+title+'</div>';
-    list.forEach(function(s){
-      h+='<div class="supp-item"><div><div class="sn">'+s.n+'</div>'+(s.d?'<div class="sd">'+s.d+'</div>':'')+'</div><div class="sr"'+(accent?' style="color:'+accent+'"':'')+'>'+s.r+'</div></div>';
-    });
-    return h+'</div>';
-  };
-  $id('suppArea').innerHTML=
-    block('✅ 继续吃 · 吃完补货',SUPP_KEEP,'var(--green)')+
-    block('🤔 可留可去 · 吃完看情况',SUPP_MAYBE)+
-    block('❌ 吃完不补',SUPP_DROP,'var(--red)')+
-    '<div class="card"><div class="card-title">⚠️ 他达拉非 5mg</div><div style="font-size:12px;color:var(--text-2);line-height:1.8">这是处方药，不是补剂。停不停、继续不继续，问开药的医生，别自己决定。</div></div>';
-}
-
-// ===================== 启动 =====================
 function init(){
   const now=new Date();
+  applyTheme(getTheme());
   $id('headerDate').textContent=localTodayStr()+' 周'+'日一二三四五六'[now.getDay()];
-  renderGoal();renderEntry();renderPlan();
+  renderAll();
   renderPZRecommend();renderPZDetail();renderPZInfo();
-  renderWish();renderSupp();
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
-else init();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 </script>
 </body>
 </html>
